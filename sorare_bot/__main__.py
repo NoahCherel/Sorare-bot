@@ -9,6 +9,8 @@ import logging
 import os
 from pathlib import Path
 
+from sorare_bot import store
+from sorare_bot.bot import load_dotenv, load_settings, print_report, run
 from sorare_bot.cable import stream
 from sorare_bot.queries import SUBSCRIPTIONS
 
@@ -42,6 +44,8 @@ def main(argv: list[str] | None = None) -> None:
 
     cap_parser = subparsers.add_parser("capture", help="Capture des payloads réels en direct")
     cap_parser.add_argument("count", type=int, help="Nombre de trames par abonnement à capturer")
+    subparsers.add_parser("run", help="Lance l'observateur, la page locale et les alertes")
+    subparsers.add_parser("report", help="Affiche le rapport des volumes et alertes")
 
     args = parser.parse_args(argv)
     if args.command == "capture":
@@ -49,6 +53,21 @@ def main(argv: list[str] | None = None) -> None:
             asyncio.run(capture(args.count))
         except KeyboardInterrupt:
             pass
+    elif args.command == "run":
+        load_dotenv()
+        settings = load_settings(os.environ)
+        try:
+            asyncio.run(run(settings))
+        except KeyboardInterrupt:
+            pass
+    elif args.command == "report":
+        load_dotenv()
+        settings = load_settings(os.environ)
+        conn = store.connect(settings.db_path)
+        try:
+            print_report(conn)
+        finally:
+            conn.close()
 
 
 if __name__ == "__main__":

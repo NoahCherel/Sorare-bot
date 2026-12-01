@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sorare bot</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --border: #dfe3ea;
+      --text: #18202c;
+      --muted: #5c6675;
+      --accent: #1d4ed8;
+      --ok: #15803d;
+      --bad: #dc2626;
+      --badge-bg: #dcfce7;
+      --badge-text: #166534;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f141c;
+        --surface: #171e29;
+        --border: #283244;
+        --text: #e6ebf2;
+        --muted: #9aa5b5;
+        --accent: #60a5fa;
+        --ok: #22c55e;
+        --bad: #ef4444;
+        --badge-bg: #14532d;
+        --badge-text: #bbf7d0;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--bad);
+      display: inline-block;
+    }
+    .dot.connected {
+      background: var(--ok);
+    }
+    .today-stats {
+      width: 100%;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    button {
+      background: var(--accent);
+      color: #ffffff;
+      border: 0;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin: 28px 0 12px;
+    }
+    .alerts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .card-title {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .card-time {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .card-line {
+      font-size: 0.94rem;
+      margin: 3px 0;
+    }
+    .card-foot {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .badge-sold {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .empty {
+      color: var(--muted);
+      font-style: italic;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+    }
+    tr:last-child td {
+      border-bottom: 0;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .summary-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .summary-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .summary-value {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="title-row">
+        <h1>Sorare bot</h1>
+        <span class="status-pill">
+          <span id="status-dot" class="dot"></span>
+          <span id="status-text">déconnecté</span>
+        </span>
+      </div>
+      <button id="notif-btn" type="button">Activer les notifications</button>
+      <div id="today-stats" class="today-stats">Aujourd'hui : 0 annonces · 0 ventes</div>
+    </header>
+
+    <section>
+      <h2>Alertes</h2>
+      <div id="alerts-list" class="alerts-list"></div>
+    </section>
+
+    <section>
+      <h2>Rapport</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>jour</th>
+            <th>rareté</th>
+            <th>annonces</th>
+            <th>ventes</th>
+            <th>temps de vente médian</th>
+            <th>heures couvertes</th>
+          </tr>
+        </thead>
+        <tbody id="daily-body"></tbody>
+      </table>
+      <div id="alerts-summary" class="summary-grid"></div>
+    </section>
+  </main>
+
+  <script>
+    const eur = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
+    const seenOfferIds = new Set();
+    let initialLoad = true;
+
+    function formatEur(cents) {
+      return eur.format((cents || 0) / 100);
+    }
+
+    function formatRarity(rarity) {
+      if (!rarity) return "";
+      return rarity.charAt(0).toUpperCase() + rarity.slice(1);
+    }
+
+    function discountPct(price, fair) {
+      if (!fair || fair <= 0) return 0;
+      return Math.round((1 - price / fair) * 100);
+    }
+
+    function formatTime(iso) {
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return "";
+      return d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function alertTitle(a) {
+      let text = `${a.player_name} · ${formatRarity(a.rarity)} ${a.season_year}`;
+      if (a.in_season) {
+        text += " · in season";
+      }
+      return text;
+    }
+
+    function updateNotifButton() {
+      const btn = document.getElementById("notif-btn");
+      if (!("Notification" in window)) {
+        btn.disabled = true;
+        btn.textContent = "Notifications non supportées";
+        return;
+      }
+      if (Notification.permission === "granted") {
+        btn.disabled = true;
+        btn.textContent = "Notifications activées";
+      } else if (Notification.permission === "denied") {
+        btn.disabled = true;
+        btn.textContent = "Notifications bloquées";
+      }
+    }
+
+    document.getElementById("notif-btn").addEventListener("click", async () => {
+      if (!("Notification" in window)) return;
+      await Notification.requestPermission();
+      updateNotifButton();
+    });
+
+    function notifyNewAlert(a) {
+      if (!("Notification" in window) || Notification.permission !== "granted") return;
+      const pct = discountPct(a.price_eur_cents, a.fair_eur_cents);
+      const title = `${a.player_name} · ${formatRarity(a.rarity)} ${a.season_year}`;
+      const body = `${formatEur(a.price_eur_cents)} · valeur ${formatEur(a.fair_eur_cents)} (-${pct} %)`;
+      const notif = new Notification(title, { body });
+      notif.onclick = () => {
+        if (typeof a.card_url === "string" && a.card_url.startsWith("https://sorare.com/")) {
+          window.open(a.card_url, "_blank", "noopener");
+        }
+        notif.close();
+      };
+    }
+
+    function renderAlerts(alerts) {
+      const container = document.getElementById("alerts-list");
+      container.replaceChildren();
+
+      if (!alerts.length) {
+        const empty = document.createElement("p");
+        empty.className = "empty";
+        empty.textContent = "Aucune alerte pour le moment.";
+        container.appendChild(empty);
+        return;
+      }
+
+      for (const a of alerts) {
+        if (!seenOfferIds.has(a.offer_id)) {
+          seenOfferIds.add(a.offer_id);
+          if (!initialLoad) {
+            notifyNewAlert(a);
+          }
+        }
+
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const head = document.createElement("div");
+        head.className = "card-head";
+
+        const title = document.createElement("span");
+        title.className = "card-title";
+        title.textContent = alertTitle(a);
+
+        const time = document.createElement("span");
+        time.className = "card-time";
+        time.textContent = formatTime(a.sent_at);
+
+        head.append(title, time);
+
+        const pct = discountPct(a.price_eur_cents, a.fair_eur_cents);
+        const priceLine = document.createElement("div");
+        priceLine.className = "card-line";
+        priceLine.textContent = `Prix : ${formatEur(a.price_eur_cents)} · Valeur estimée : ${formatEur(a.fair_eur_cents)} (-${pct} %)`;
+
+        const marginLine = document.createElement("div");
+        marginLine.className = "card-line";
+        marginLine.textContent = `Marge théorique après frais : ${formatEur(a.margin_eur_cents)}`;
+
+        const foot = document.createElement("div");
+        foot.className = "card-foot";
+
+        const link = document.createElement("a");
+        link.textContent = "Ouvrir la carte ↗";
+        if (typeof a.card_url === "string" && a.card_url.startsWith("https://sorare.com/")) {
+          link.setAttribute("href", a.card_url);
+        }
+        link.setAttribute("target", "_blank");
+        link.setAttribute("rel", "noopener");
+        foot.appendChild(link);
+
+        if (a.sold) {
+          const badge = document.createElement("span");
+          badge.className = "badge-sold";
+          const mins = a.minutes_to_sell == null ? 0 : Math.round(a.minutes_to_sell);
+          badge.textContent = `vendue en ${mins} min`;
+          foot.appendChild(badge);
+        }
+
+        card.append(head, priceLine, marginLine, foot);
+        container.appendChild(card);
+      }
+    }
+
+    function renderStatus(status) {
+      const dot = document.getElementById("status-dot");
+      const text = document.getElementById("status-text");
+      if (status.connected) {
+        dot.classList.add("connected");
+        text.textContent = "connecté";
+      } else {
+        dot.classList.remove("connected");
+        text.textContent = "déconnecté";
+      }
+
+      const today = new Date().toISOString().slice(0, 10);
+      let todayListings = 0;
+      let todaySales = 0;
+      for (const row of status.daily || []) {
+        if (row.day === today) {
+          todayListings += row.listings || 0;
+          todaySales += row.sales || 0;
+        }
+      }
+      document.getElementById("today-stats").textContent =
+        `Aujourd'hui : ${todayListings} annonces · ${todaySales} ventes`;
+
+      const tbody = document.getElementById("daily-body");
+      tbody.replaceChildren();
+      if (!status.daily || !status.daily.length) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.setAttribute("colspan", "6");
+        td.className = "empty";
+        td.textContent = "Aucune donnée pour le moment.";
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+      } else {
+        for (const row of status.daily) {
+          const tr = document.createElement("tr");
+          const values = [
+            row.day,
+            row.rarity,
+            String(row.listings),
+            String(row.sales),
+            row.median_minutes_to_sell == null ? "—" : `${Math.round(row.median_minutes_to_sell)} min`,
+            String(row.hours_covered),
+          ];
+          for (const val of values) {
+            const td = document.createElement("td");
+            td.textContent = val;
+            tr.appendChild(td);
+          }
+          tbody.appendChild(tr);
+        }
+      }
+
+      const summary = document.getElementById("alerts-summary");
+      summary.replaceChildren();
+      const rep = status.alerts || {};
+      const items = [
+        ["alertes", String(rep.alerts ?? 0)],
+        ["vendues", String(rep.sold ?? 0)],
+        [
+          "temps de vente médian",
+          rep.median_minutes_to_sell == null ? "—" : `${Math.round(rep.median_minutes_to_sell)} min`,
+        ],
+        ["marge théorique totale", formatEur(rep.total_margin_eur_cents ?? 0)],
+      ];
+      for (const [label, val] of items) {
+        const box = document.createElement("div");
+        box.className = "summary-box";
+        const l = document.createElement("div");
+        l.className = "summary-label";
+        l.textContent = label;
+        const v = document.createElement("div");
+        v.className = "summary-value";
+        v.textContent = val;
+        box.append(l, v);
+        summary.appendChild(box);
+      }
+    }
+
+    async function pollAlerts() {
+      try {
+        const resp = await fetch("/api/alerts");
+        if (!resp.ok) return;
+        const alerts = await resp.json();
+        renderAlerts(alerts);
+        initialLoad = false;
+      } catch (_err) {
+      }
+    }
+
+    async function pollStatus() {
+      try {
+        const resp = await fetch("/api/status");
+        if (!resp.ok) return;
+        const status = await resp.json();
+        renderStatus(status);
+      } catch (_err) {
+      }
+    }
+
+    updateNotifButton();
+    pollAlerts();
+    pollStatus();
+    setInterval(pollAlerts, 5000);
+    setInterval(pollStatus, 30000);
+  </script>
+</body>
+</html>
