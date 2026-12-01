@@ -1,0 +1,29 @@
+{
+  "tokenOfferWasUpdated": {
+    "id": "SingleSaleOffer:faa6d79c-8f66-45a3-a0f3-d226beec6cc8",
+    "receiverSide": {
+      "amounts": {
+        "eurCents": null
+      },
+      "anyCards": []
+    },
+    "senderSide": {
+      "amounts": {
+        "eurCents": 0
+      },
+      "anyCards": [
+        {
+          "anyPlayer": {
+            "slug": "lyle-foster"
+          },
+          "inSeasonEligible": false,
+          "rarityTyped": "super_rare",
+          "seasonYear": 2025,
+          "slug": "lyle-foster-2025-super_rare-6"
+        }
+      ]
+    },
+    "status": "cancelled",
+    "type": "SINGLE_SALE_OFFER"
+  }
+}

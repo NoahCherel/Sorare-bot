@@ -1,0 +1,29 @@
+{
+  "tokenOfferWasUpdated": {
+    "id": "SingleSaleOffer:05c2b83d-05a6-48d7-bf40-7454f37e8a22",
+    "receiverSide": {
+      "amounts": {
+        "eurCents": 47
+      },
+      "anyCards": []
+    },
+    "senderSide": {
+      "amounts": {
+        "eurCents": 0
+      },
+      "anyCards": [
+        {
+          "anyPlayer": {
+            "slug": "kento-hamasaki"
+          },
+          "inSeasonEligible": false,
+          "rarityTyped": "limited",
+          "seasonYear": 2026,
+          "slug": "kento-hamasaki-2026-limited-209"
+        }
+      ]
+    },
+    "status": "opened",
+    "type": "SINGLE_SALE_OFFER"
+  }
+}

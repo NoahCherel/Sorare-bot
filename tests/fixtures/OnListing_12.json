@@ -1,0 +1,16 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Lindon Selahi",
+        "slug": "lindon-selahi"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": null,
+      "rarityTyped": "limited",
+      "seasonYear": 2022,
+      "slug": "lindon-selahi-2022-limited-316"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

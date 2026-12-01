@@ -1,0 +1,29 @@
+{
+  "tokenOfferWasUpdated": {
+    "id": "SingleSaleOffer:7bfc06cf-68e6-4aca-9c34-23f63ac401a3",
+    "receiverSide": {
+      "amounts": {
+        "eurCents": null
+      },
+      "anyCards": []
+    },
+    "senderSide": {
+      "amounts": {
+        "eurCents": 0
+      },
+      "anyCards": [
+        {
+          "anyPlayer": {
+            "slug": "isaac-cofie"
+          },
+          "inSeasonEligible": false,
+          "rarityTyped": "limited",
+          "seasonYear": 2022,
+          "slug": "isaac-cofie-2022-limited-43"
+        }
+      ]
+    },
+    "status": "cancelled",
+    "type": "SINGLE_SALE_OFFER"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Lamine Yamal",
+        "slug": "lamine-yamal-nasraoui-ebana"
+      },
+      "inSeasonEligible": true,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:d33bd989-901f-4f70-bbcb-558302101097",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 23000
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "lamine-yamal-nasraoui-ebana-2026-limited-308"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "limited",
+      "seasonYear": 2026,
+      "slug": "lamine-yamal-nasraoui-ebana-2026-limited-308"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

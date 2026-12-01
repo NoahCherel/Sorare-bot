@@ -1,0 +1,29 @@
+{
+  "tokenOfferWasUpdated": {
+    "id": "SingleSaleOffer:83780e26-4686-428a-b89c-d93b10e229f9",
+    "receiverSide": {
+      "amounts": {
+        "eurCents": 179
+      },
+      "anyCards": []
+    },
+    "senderSide": {
+      "amounts": {
+        "eurCents": 0
+      },
+      "anyCards": [
+        {
+          "anyPlayer": {
+            "slug": "yann-gboho"
+          },
+          "inSeasonEligible": true,
+          "rarityTyped": "limited",
+          "seasonYear": 2026,
+          "slug": "yann-gboho-2026-limited-397"
+        }
+      ]
+    },
+    "status": "accepted",
+    "type": "SINGLE_SALE_OFFER"
+  }
+}

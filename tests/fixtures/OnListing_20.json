@@ -1,0 +1,30 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Weverson",
+        "slug": "weverson-moreira-da-costa"
+      },
+      "inSeasonEligible": true,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:f549c64a-6267-4a46-8e1d-a42e1c7f08a8",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 405
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "weverson-moreira-da-costa-2026-rare-9"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "rare",
+      "seasonYear": 2026,
+      "slug": "weverson-moreira-da-costa-2026-rare-9"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

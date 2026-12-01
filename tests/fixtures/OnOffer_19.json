@@ -1,0 +1,29 @@
+{
+  "tokenOfferWasUpdated": {
+    "id": "SingleSaleOffer:1b7bb0e0-8ac5-4205-aaed-b52016d10030",
+    "receiverSide": {
+      "amounts": {
+        "eurCents": 46
+      },
+      "anyCards": []
+    },
+    "senderSide": {
+      "amounts": {
+        "eurCents": 0
+      },
+      "anyCards": [
+        {
+          "anyPlayer": {
+            "slug": "brooks-lennon"
+          },
+          "inSeasonEligible": false,
+          "rarityTyped": "limited",
+          "seasonYear": 2024,
+          "slug": "brooks-lennon-2024-limited-32"
+        }
+      ]
+    },
+    "status": "cancelled",
+    "type": "SINGLE_SALE_OFFER"
+  }
+}

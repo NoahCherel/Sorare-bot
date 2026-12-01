@@ -1,0 +1,29 @@
+{
+  "tokenOfferWasUpdated": {
+    "id": "SingleSaleOffer:2aca31bf-3486-445f-bab1-260876e92b27",
+    "receiverSide": {
+      "amounts": {
+        "eurCents": 1051
+      },
+      "anyCards": []
+    },
+    "senderSide": {
+      "amounts": {
+        "eurCents": 0
+      },
+      "anyCards": [
+        {
+          "anyPlayer": {
+            "slug": "yann-sommer"
+          },
+          "inSeasonEligible": false,
+          "rarityTyped": "limited",
+          "seasonYear": 2021,
+          "slug": "yann-sommer-2021-limited-172"
+        }
+      ]
+    },
+    "status": "cancelled",
+    "type": "SINGLE_SALE_OFFER"
+  }
+}

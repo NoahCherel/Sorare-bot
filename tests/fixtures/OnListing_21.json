@@ -1,0 +1,16 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Nolito",
+        "slug": "manuel-agudo-duran"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": null,
+      "rarityTyped": "limited",
+      "seasonYear": 2021,
+      "slug": "manuel-agudo-duran-2021-limited-83"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

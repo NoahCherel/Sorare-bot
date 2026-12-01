@@ -1,0 +1,29 @@
+{
+  "tokenOfferWasUpdated": {
+    "id": "SingleSaleOffer:78bccd55-9ed5-4324-80c0-c12a9f2ea41d",
+    "receiverSide": {
+      "amounts": {
+        "eurCents": 141
+      },
+      "anyCards": []
+    },
+    "senderSide": {
+      "amounts": {
+        "eurCents": 0
+      },
+      "anyCards": [
+        {
+          "anyPlayer": {
+            "slug": "enzo-jeremias-fernandez"
+          },
+          "inSeasonEligible": false,
+          "rarityTyped": "limited",
+          "seasonYear": 2024,
+          "slug": "enzo-jeremias-fernandez-2024-limited-230"
+        }
+      ]
+    },
+    "status": "accepted",
+    "type": "SINGLE_SALE_OFFER"
+  }
+}

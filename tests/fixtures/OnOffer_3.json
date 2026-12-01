@@ -1,0 +1,29 @@
+{
+  "tokenOfferWasUpdated": {
+    "id": "SingleSaleOffer:1d209991-53f4-4edb-90bf-46985c11918f",
+    "receiverSide": {
+      "amounts": {
+        "eurCents": null
+      },
+      "anyCards": []
+    },
+    "senderSide": {
+      "amounts": {
+        "eurCents": 0
+      },
+      "anyCards": [
+        {
+          "anyPlayer": {
+            "slug": "rafel-bauza-sureda"
+          },
+          "inSeasonEligible": true,
+          "rarityTyped": "super_rare",
+          "seasonYear": 2026,
+          "slug": "rafel-bauza-sureda-2026-super_rare-4"
+        }
+      ]
+    },
+    "status": "cancelled",
+    "type": "SINGLE_SALE_OFFER"
+  }
+}

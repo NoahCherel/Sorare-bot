@@ -1,0 +1,16 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Paulo Dybala",
+        "slug": "paulo-bruno-exequiel-dybala"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": null,
+      "rarityTyped": "limited",
+      "seasonYear": 2021,
+      "slug": "paulo-bruno-exequiel-dybala-2021-limited-187"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

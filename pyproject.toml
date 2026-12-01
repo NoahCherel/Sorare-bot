@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sorare-bot"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["websockets>=14"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["sorare_bot*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

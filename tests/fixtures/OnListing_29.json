@@ -1,0 +1,30 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Alexander Bah",
+        "slug": "alexander-hartmann-bah"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:f200ee59-11c0-4435-87a1-76a30f28cfe8",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 47
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "alexander-hartmann-bah-2025-limited-391"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "limited",
+      "seasonYear": 2025,
+      "slug": "alexander-hartmann-bah-2025-limited-391"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "tokenOfferWasUpdated": {
+    "id": "SingleSaleOffer:e781a9cd-d5df-4262-a04b-0dfb819149df",
+    "receiverSide": {
+      "amounts": {
+        "eurCents": 45
+      },
+      "anyCards": []
+    },
+    "senderSide": {
+      "amounts": {
+        "eurCents": 0
+      },
+      "anyCards": [
+        {
+          "anyPlayer": {
+            "slug": "maximiliano-nicol-moralez"
+          },
+          "inSeasonEligible": true,
+          "rarityTyped": "limited",
+          "seasonYear": 2026,
+          "slug": "maximiliano-nicol-moralez-2026-limited-240"
+        }
+      ]
+    },
+    "status": "accepted",
+    "type": "SINGLE_SALE_OFFER"
+  }
+}

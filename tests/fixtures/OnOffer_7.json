@@ -1,0 +1,29 @@
+{
+  "tokenOfferWasUpdated": {
+    "id": "SingleSaleOffer:c9aad83e-8205-46b1-a652-2ec689035911",
+    "receiverSide": {
+      "amounts": {
+        "eurCents": 123
+      },
+      "anyCards": []
+    },
+    "senderSide": {
+      "amounts": {
+        "eurCents": 0
+      },
+      "anyCards": [
+        {
+          "anyPlayer": {
+            "slug": "tian-nai-koren"
+          },
+          "inSeasonEligible": true,
+          "rarityTyped": "limited",
+          "seasonYear": 2026,
+          "slug": "tian-nai-koren-2026-limited-374"
+        }
+      ]
+    },
+    "status": "accepted",
+    "type": "SINGLE_SALE_OFFER"
+  }
+}

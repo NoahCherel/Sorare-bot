@@ -1,0 +1,16 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Manolis Saliakas",
+        "slug": "manolis-saliakas"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": null,
+      "rarityTyped": "limited",
+      "seasonYear": 2023,
+      "slug": "manolis-saliakas-2023-limited-205"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "tokenOfferWasUpdated": {
+    "id": "SingleSaleOffer:6d5c50ee-d49a-4c53-9ae2-5147695d2cd4",
+    "receiverSide": {
+      "amounts": {
+        "eurCents": 45
+      },
+      "anyCards": []
+    },
+    "senderSide": {
+      "amounts": {
+        "eurCents": 0
+      },
+      "anyCards": [
+        {
+          "anyPlayer": {
+            "slug": "aiden-o-neill"
+          },
+          "inSeasonEligible": true,
+          "rarityTyped": "limited",
+          "seasonYear": 2026,
+          "slug": "aiden-o-neill-2026-limited-116"
+        }
+      ]
+    },
+    "status": "accepted",
+    "type": "SINGLE_SALE_OFFER"
+  }
+}

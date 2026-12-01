@@ -1,0 +1,29 @@
+{
+  "tokenOfferWasUpdated": {
+    "id": "SingleSaleOffer:0e96d485-cd0a-4ba8-a693-3d4a5d35b72b",
+    "receiverSide": {
+      "amounts": {
+        "eurCents": 539
+      },
+      "anyCards": []
+    },
+    "senderSide": {
+      "amounts": {
+        "eurCents": 0
+      },
+      "anyCards": [
+        {
+          "anyPlayer": {
+            "slug": "tarik-muharemovic"
+          },
+          "inSeasonEligible": true,
+          "rarityTyped": "limited",
+          "seasonYear": 2026,
+          "slug": "tarik-muharemovic-2026-limited-157"
+        }
+      ]
+    },
+    "status": "ready_for_scoring",
+    "type": "SINGLE_SALE_OFFER"
+  }
+}

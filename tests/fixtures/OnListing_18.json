@@ -1,0 +1,16 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Hiroki Akiyama",
+        "slug": "hiroki-akiyama"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": null,
+      "rarityTyped": "rare",
+      "seasonYear": 2024,
+      "slug": "hiroki-akiyama-2024-rare-34"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

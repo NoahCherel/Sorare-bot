@@ -1,0 +1,30 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Samuel Yépié Yépié",
+        "slug": "samuel-yepie-yepie"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:1156cbf8-a2d8-4905-8e88-e49d43238fc4",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "samuel-yepie-yepie-2022-rare-6"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "rare",
+      "seasonYear": 2022,
+      "slug": "samuel-yepie-yepie-2022-rare-6"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

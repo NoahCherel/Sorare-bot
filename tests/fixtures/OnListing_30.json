@@ -1,0 +1,16 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Immanuel Pherai",
+        "slug": "manuel-pherai"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": null,
+      "rarityTyped": "rare",
+      "seasonYear": 2023,
+      "slug": "manuel-pherai-2023-rare-34"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

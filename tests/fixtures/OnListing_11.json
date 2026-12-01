@@ -1,0 +1,16 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Luuk Brouwers",
+        "slug": "luuk-brouwers"
+      },
+      "inSeasonEligible": true,
+      "liveSingleSaleOffer": null,
+      "rarityTyped": "limited",
+      "seasonYear": 2026,
+      "slug": "luuk-brouwers-2026-limited-150"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Giulian Biancone",
+        "slug": "giulian-biancone"
+      },
+      "inSeasonEligible": true,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:6ee3419e-9518-49ea-8b31-aea0dbf16357",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "giulian-biancone-2026-limited-495"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "limited",
+      "seasonYear": 2026,
+      "slug": "giulian-biancone-2026-limited-495"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

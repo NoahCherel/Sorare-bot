@@ -1,0 +1,30 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Daizen Maeda",
+        "slug": "daizen-maeda"
+      },
+      "inSeasonEligible": true,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:69d15561-846f-401a-92a9-4e2b40944ff9",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "daizen-maeda-2026-rare-51"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "rare",
+      "seasonYear": 2026,
+      "slug": "daizen-maeda-2026-rare-51"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Guus Til",
+        "slug": "guus-til"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:cf805795-b87f-4b63-88fe-b1aa62a35230",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 47
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "guus-til-2025-limited-629"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "limited",
+      "seasonYear": 2025,
+      "slug": "guus-til-2025-limited-629"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

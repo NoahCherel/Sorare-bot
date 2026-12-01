@@ -1,0 +1,16 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Lucas Lima",
+        "slug": "lucas-rafael-araujo-lima"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": null,
+      "rarityTyped": "limited",
+      "seasonYear": 2022,
+      "slug": "lucas-rafael-araujo-lima-2022-limited-126"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

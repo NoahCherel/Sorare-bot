@@ -1,0 +1,30 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Edin Višća",
+        "slug": "edin-visca"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:c78730db-4c20-4ded-a235-238329b93411",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 126
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "edin-visca-2025-limited-150"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "limited",
+      "seasonYear": 2025,
+      "slug": "edin-visca-2025-limited-150"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

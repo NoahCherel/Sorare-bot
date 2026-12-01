@@ -1,0 +1,30 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Toni Tamarit",
+        "slug": "toni-tamarit-tamarit"
+      },
+      "inSeasonEligible": true,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:47c5aad3-909d-4703-b3ee-de5fbd3ab9d5",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 56
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "toni-tamarit-tamarit-2026-rare-23"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "rare",
+      "seasonYear": 2026,
+      "slug": "toni-tamarit-tamarit-2026-rare-23"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

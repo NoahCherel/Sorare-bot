@@ -1,0 +1,30 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Kento Hamasaki",
+        "slug": "kento-hamasaki"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:05c2b83d-05a6-48d7-bf40-7454f37e8a22",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 47
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "kento-hamasaki-2026-limited-209"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "limited",
+      "seasonYear": 2026,
+      "slug": "kento-hamasaki-2026-limited-209"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

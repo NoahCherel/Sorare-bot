@@ -1,0 +1,29 @@
+{
+  "tokenOfferWasUpdated": {
+    "id": "SingleSaleOffer:d8484238-0a7d-4967-b839-b8f0a9b23b7e",
+    "receiverSide": {
+      "amounts": {
+        "eurCents": 47
+      },
+      "anyCards": []
+    },
+    "senderSide": {
+      "amounts": {
+        "eurCents": 0
+      },
+      "anyCards": [
+        {
+          "anyPlayer": {
+            "slug": "jacob-arroyave"
+          },
+          "inSeasonEligible": true,
+          "rarityTyped": "limited",
+          "seasonYear": 2026,
+          "slug": "jacob-arroyave-2026-limited-10"
+        }
+      ]
+    },
+    "status": "settlable",
+    "type": "SINGLE_SALE_OFFER"
+  }
+}

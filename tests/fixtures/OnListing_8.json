@@ -1,0 +1,30 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Jakob Breum",
+        "slug": "jakob-breum-martinsen"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:c4be6d61-424c-4f4b-9f5b-dab4c7535b81",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 159
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "jakob-breum-martinsen-2025-limited-171"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "limited",
+      "seasonYear": 2025,
+      "slug": "jakob-breum-martinsen-2025-limited-171"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

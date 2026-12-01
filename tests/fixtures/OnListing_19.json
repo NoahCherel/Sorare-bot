@@ -1,0 +1,30 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Hüseyin Türkmen",
+        "slug": "huseyin-turkmen"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:b80c498e-94f5-4865-9144-ae8096e9f41f",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "huseyin-turkmen-2024-limited-388"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "limited",
+      "seasonYear": 2024,
+      "slug": "huseyin-turkmen-2024-limited-388"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

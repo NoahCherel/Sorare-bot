@@ -1,0 +1,29 @@
+{
+  "tokenOfferWasUpdated": {
+    "id": "SingleSaleOffer:b07f305b-27c6-4051-9371-c1001297e00c",
+    "receiverSide": {
+      "amounts": {
+        "eurCents": null
+      },
+      "anyCards": []
+    },
+    "senderSide": {
+      "amounts": {
+        "eurCents": 0
+      },
+      "anyCards": [
+        {
+          "anyPlayer": {
+            "slug": "daizen-maeda"
+          },
+          "inSeasonEligible": true,
+          "rarityTyped": "rare",
+          "seasonYear": 2026,
+          "slug": "daizen-maeda-2026-rare-51"
+        }
+      ]
+    },
+    "status": "cancelled",
+    "type": "SINGLE_SALE_OFFER"
+  }
+}

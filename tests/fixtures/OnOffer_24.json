@@ -1,0 +1,29 @@
+{
+  "tokenOfferWasUpdated": {
+    "id": "SingleSaleOffer:fcd72ba8-e4ae-4f1f-aaeb-b6a3823c31a9",
+    "receiverSide": {
+      "amounts": {
+        "eurCents": 48
+      },
+      "anyCards": []
+    },
+    "senderSide": {
+      "amounts": {
+        "eurCents": 0
+      },
+      "anyCards": [
+        {
+          "anyPlayer": {
+            "slug": "cesar-azpilicueta-tanco"
+          },
+          "inSeasonEligible": false,
+          "rarityTyped": "limited",
+          "seasonYear": 2025,
+          "slug": "cesar-azpilicueta-tanco-2025-limited-23"
+        }
+      ]
+    },
+    "status": "opened",
+    "type": "SINGLE_SALE_OFFER"
+  }
+}

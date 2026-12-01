@@ -1,0 +1,16 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Michael Olise",
+        "slug": "michael-olise"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": null,
+      "rarityTyped": "limited",
+      "seasonYear": 2025,
+      "slug": "michael-olise-2025-limited-344"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

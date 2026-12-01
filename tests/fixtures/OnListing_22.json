@@ -1,0 +1,30 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Kazımcan Karataş",
+        "slug": "kazimcan-karatas"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:762d6dcd-8596-4b1a-880d-c4d7d3f43466",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "kazimcan-karatas-2023-limited-16"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "limited",
+      "seasonYear": 2023,
+      "slug": "kazimcan-karatas-2023-limited-16"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

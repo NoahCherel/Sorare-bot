@@ -1,0 +1,30 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Hikaru Ogawa",
+        "slug": "hikaru-ogawa"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:260a3d1e-2679-4815-b366-f8d7ac634c6a",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "hikaru-ogawa-2026-rare-1"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "rare",
+      "seasonYear": 2026,
+      "slug": "hikaru-ogawa-2026-rare-1"
+    },
+    "eventType": "offer_event_opened"
+  }
+}
