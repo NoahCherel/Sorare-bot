@@ -573,6 +573,15 @@ Une alerte n'est déclenchée que si la carte peut vraiment être revendue avec 
 - [ ] **Step 5 : Test de fumée en direct de 10 minutes**, avec `$env:DB_PATH="smoke.db"` (ne jamais toucher à `sorare.db`, qui appartient à Noah), sans clé API et avec les valeurs par défaut. Ensuite, supprimer `smoke.db*` et `Remove-Item Env:DB_PATH`. Rapporter le nombre d'annonces et d'alertes, et pour chaque alerte (au plus 10) : le prix, la médiane, le plancher, la revente estimée et la marge. Vérifier à la main, avec une requête `floor_price` relancée, qu'au moins une alerte avait un vrai plancher plus haut.
 - [ ] **Step 6 : Commit.** `git commit -m "feat: alert only on real net margin vs resales and live floor"`.
 
+**Corrections issues de la relecture du 2026-12-01 (points 2 à 5), à faire dans la même tâche :**
+
+- **Un watchdog par flux** (`sorare_bot/cable.py`, `tests/test_cable.py`). `stream` garde une heure de dernière donnée par abonnement (un `dict` nom → `loop.time()`, initialisé à la connexion). Il se reconnecte dès que l'un des abonnements est resté sans trame `data` pendant `idle_timeout`. Aujourd'hui, les ventes remettent à zéro le compteur commun, et le flux des annonces peut s'arrêter sans que personne ne le voie. Test `test_stream_reconnects_when_one_feed_is_silent` : le serveur local confirme les deux abonnements, puis n'envoie des données que pour `OnOffer`, toutes les 0,05 s. Avec `idle_timeout=0.3` et `min_backoff=0.01`, on consomme sous `asyncio.wait_for(..., 1.5)`, et le serveur doit avoir vu au moins 2 connexions. Les tests existants de `test_cable.py` doivent toujours passer.
+- **Ignorer les fichiers annexes de la base** (`.gitignore`) : ajouter `*.db-*`, pour `sorare.db-wal` et `sorare.db-shm` créés par le mode WAL.
+- **Supprimer le log des annonces hors euro** (`sorare_bot/bot.py`, dans `run`) : le bloc qui relit `referenceCurrency` dans le message brut et logue « Annonce hors EUR enregistrée » pour chaque annonce, soit environ 54 lignes par minute. Après `save_listing`, il ne reste que `queue.put(listing)`.
+- **Une seule définition de l'adresse des cartes** : `bot.py` n'a plus sa propre constante `_CARD_URL_PREFIX`. Il utilise celle de `store.py` (renommée `CARD_URL_PREFIX`, sans tiret bas, puisqu'elle est partagée).
+
+Fichiers en plus pour la Task 8 : `sorare_bot/cable.py`, `tests/test_cable.py`, `.gitignore`.
+
 ---
 
 ### Task 9 : README et description du dépôt
