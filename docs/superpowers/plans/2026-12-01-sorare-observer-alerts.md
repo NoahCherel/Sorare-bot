@@ -446,6 +446,49 @@ Un worker unique sort les annonces de la file et appelle `asyncio.to_thread(eval
 
 ---
 
+### Task 6 : Évaluer d'abord les annonces récentes, jeter celles qui ont trop attendu
+
+Pourquoi : le test de fumée de la Task 5 a mesuré environ 186 annonces par minute, et un temps de vente médian de 1,1 min en Limited. Sans clé API, le bot ne peut chercher que 20 prix par minute. Avec la file FIFO de la Task 5, les annonces s'accumulent et sont évaluées de plus en plus tard : les alertes arrivent quand la carte est déjà vendue, et la mémoire grossit sans limite.
+
+**Files:**
+- Modify: `sorare_bot/bot.py`, `sorare_bot/web.py`, `sorare_bot/page.html`, `tests/test_bot.py`, `tests/test_web.py`
+
+**Interfaces:**
+- Consumes : `bot.run`, `bot.evaluate`, `web.make_server` (Task 5).
+- Produces (`bot.py`) :
+
+```python
+MAX_LISTING_AGE_SECONDS = 120
+MAX_QUEUE = 1000
+
+class FreshQueue:
+    """Annonces à évaluer : la plus récente d'abord ; trop anciennes ou en surplus, jetées."""
+    skipped: int                                   # annonces jetées depuis le démarrage
+    def __init__(self, max_age: float = MAX_LISTING_AGE_SECONDS, maxlen: int = MAX_QUEUE, clock=time.monotonic) -> None
+    def put(self, listing: Listing) -> None        # non bloquant ; si la file est pleine, la plus ancienne est jetée (skipped += 1)
+    async def get(self) -> Listing                 # attend une annonce ; renvoie la plus récente encore fraîche ; jette (skipped += 1) celles plus vieilles que max_age
+```
+
+`FreshQueue` repose sur un `collections.deque(maxlen=maxlen)` de paires `(clock(), listing)` et un `asyncio.Event` qui réveille `get`. Elle ajoute à droite et retire à droite, donc la plus récente sort en premier. L'âge se mesure depuis le `put`.
+
+Dans `run`, `FreshQueue` remplace `asyncio.Queue`. Après chaque `get`, le worker écrit `state["skipped"] = queue.skipped`. Au plus une fois par minute, et seulement si le compteur a augmenté, il logue : « {n} annonces ignorées depuis le démarrage (évaluées trop tard). Une clé API (SORARE_API_KEY) augmente la capacité. »
+
+`/api/status` ajoute la clé `"skipped": state.get("skipped", 0)`. Quand ce nombre est positif, l'en-tête de la page affiche « {n} annonces non évaluées (attente > 2 min) », en texte discret (`--muted`).
+
+- [ ] **Step 1 : Écrire les tests qui doivent échouer** (horloge factice : une liste dont on change la valeur) :
+  - `test_fresh_queue_newest_first` : `put` a, b, c au même instant. Trois `get` renvoient c, b, a.
+  - `test_fresh_queue_drops_stale` : `max_age=120`. `put(a)` à t=0, `put(b)` à t=100, horloge à 200. `get` renvoie b (âge 100). Ensuite `skipped == 0`, puisque a n'a pas encore été examinée. Le `get` suivant jette a (âge 200), donc `skipped == 1`, puis attend. On le vérifie avec `asyncio.wait_for(q.get(), 0.05)`, qui doit lever `TimeoutError`.
+  - `test_fresh_queue_bounded` : `maxlen=2`. `put` a, b, c donne `skipped == 1`, puis `get` renvoie c, puis b.
+  - `test_fresh_queue_get_waits_for_put` : un `get` lancé sur une file vide se termine dès qu'un `put` arrive, et renvoie l'annonce.
+  - Dans `tests/test_web.py`, `test_api_status` vérifie aussi `"skipped"` : `0` par défaut, et `7` quand `state["skipped"] = 7`.
+- [ ] **Step 2 : Lancer les tests.** `.venv\Scripts\pytest tests/test_bot.py tests/test_web.py -v` doit ÉCHOUER.
+- [ ] **Step 3 : Implémenter** `FreshQueue`, son branchement dans `run`, le log, la clé `skipped` et la ligne de la page.
+- [ ] **Step 4 : Lancer toute la suite.** `.venv\Scripts\pytest -v` doit PASSER entièrement.
+- [ ] **Step 5 : Test de fumée en direct, sans clé API, pendant 5 minutes** (`DISCOUNT` à sa valeur par défaut ; supprimer `sorare.db*` avant et après). Pendant le run, `/api/status` doit montrer un `skipped` qui augmente. Après le run, une requête SQLite sur `alerts` jointe à `listings` doit montrer que pour chaque alerte, `sent_at - seen_at` vaut au plus 120 s (donner le maximum). Aucun processus du bot ne doit rester lancé.
+- [ ] **Step 6 : Commit.** `git commit -m "fix: evaluate newest listings first, drop stale ones"`.
+
+---
+
 ## Après le plan (hors code)
 
 - Créer la clé API sur `sorare.com/settings/developer` si ce n'est pas fait : sans elle, le bot ne peut évaluer que 20 nouveaux joueurs par minute.
