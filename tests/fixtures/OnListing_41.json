@@ -1,0 +1,35 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Teddy Sharman-Lowe",
+        "slug": "teddy-sharman-lowe"
+      },
+      "inSeasonEligible": true,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:aab1dfb9-bcaa-485a-b268-cd6a306aaea0",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 45,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "teddy-sharman-lowe-2026-limited-40"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "limited",
+      "seasonYear": 2026,
+      "slug": "teddy-sharman-lowe-2026-limited-40"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

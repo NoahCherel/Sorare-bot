@@ -1,0 +1,35 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Koki Anzai",
+        "slug": "koki-anzai"
+      },
+      "inSeasonEligible": true,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:616a5d7c-ceb0-4a0b-a9da-9cf57a2dcdb2",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 45,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "koki-anzai-2026-limited-111-1"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "limited",
+      "seasonYear": 2026,
+      "slug": "koki-anzai-2026-limited-111-1"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

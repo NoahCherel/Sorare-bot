@@ -2,28 +2,33 @@
   "anyCardWasUpdated": {
     "card": {
       "anyPlayer": {
-        "displayName": "Giulian Biancone",
-        "slug": "giulian-biancone"
+        "displayName": "Lucas Michal",
+        "slug": "lucas-michal"
       },
-      "inSeasonEligible": true,
+      "inSeasonEligible": false,
       "liveSingleSaleOffer": {
-        "id": "SingleSaleOffer:6ee3419e-9518-49ea-8b31-aea0dbf16357",
+        "id": "SingleSaleOffer:0a676084-864a-413f-a2ff-d04f3a65049b",
         "receiverSide": {
           "amounts": {
-            "eurCents": null
+            "eurCents": 48,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
           }
         },
         "senderSide": {
           "anyCards": [
             {
-              "slug": "giulian-biancone-2026-limited-495"
+              "slug": "lucas-michal-2025-limited-447"
             }
           ]
         }
       },
       "rarityTyped": "limited",
-      "seasonYear": 2026,
-      "slug": "giulian-biancone-2026-limited-495"
+      "seasonYear": 2025,
+      "slug": "lucas-michal-2025-limited-447"
     },
     "eventType": "offer_event_opened"
   }

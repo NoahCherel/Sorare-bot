@@ -2,28 +2,33 @@
   "anyCardWasUpdated": {
     "card": {
       "anyPlayer": {
-        "displayName": "Lamine Yamal",
-        "slug": "lamine-yamal-nasraoui-ebana"
+        "displayName": "Juan Nardoni",
+        "slug": "juan-ignacio-martin-nardoni"
       },
-      "inSeasonEligible": true,
+      "inSeasonEligible": false,
       "liveSingleSaleOffer": {
-        "id": "SingleSaleOffer:d33bd989-901f-4f70-bbcb-558302101097",
+        "id": "SingleSaleOffer:042b1856-de57-46f0-8857-ae401fd9c802",
         "receiverSide": {
           "amounts": {
-            "eurCents": 23000
+            "eurCents": 184,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
           }
         },
         "senderSide": {
           "anyCards": [
             {
-              "slug": "lamine-yamal-nasraoui-ebana-2026-limited-308"
+              "slug": "juan-ignacio-martin-nardoni-2025-limited-69"
             }
           ]
         }
       },
       "rarityTyped": "limited",
-      "seasonYear": 2026,
-      "slug": "lamine-yamal-nasraoui-ebana-2026-limited-308"
+      "seasonYear": 2025,
+      "slug": "juan-ignacio-martin-nardoni-2025-limited-69"
     },
     "eventType": "offer_event_opened"
   }

@@ -1,9 +1,14 @@
 {
   "tokenOfferWasUpdated": {
-    "id": "SingleSaleOffer:68c0756c-b3f5-4923-b078-58d21be68480",
+    "id": "SingleSaleOffer:184ff8da-39a8-4046-9cb2-65cdd09aaefe",
     "receiverSide": {
       "amounts": {
-        "eurCents": 620
+        "eurCents": null,
+        "gbpCents": 150,
+        "lamport": null,
+        "referenceCurrency": "GBP",
+        "usdCents": null,
+        "wei": null
       },
       "anyCards": []
     },
@@ -14,12 +19,12 @@
       "anyCards": [
         {
           "anyPlayer": {
-            "slug": "ruben-santos-gato-alves-dias"
+            "slug": "thiago-cruz-fernandez"
           },
-          "inSeasonEligible": false,
-          "rarityTyped": "limited",
-          "seasonYear": 2025,
-          "slug": "ruben-santos-gato-alves-dias-2025-limited-997"
+          "inSeasonEligible": true,
+          "rarityTyped": "rare",
+          "seasonYear": 2026,
+          "slug": "thiago-cruz-fernandez-2026-rare-67"
         }
       ]
     },

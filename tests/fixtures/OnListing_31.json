@@ -1,0 +1,16 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Marcus Rashford",
+        "slug": "marcus-rashford"
+      },
+      "inSeasonEligible": true,
+      "liveSingleSaleOffer": null,
+      "rarityTyped": "limited",
+      "seasonYear": 2026,
+      "slug": "marcus-rashford-2026-limited-37"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Oliver Burke",
+        "slug": "oliver-burke"
+      },
+      "inSeasonEligible": true,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:27e92d25-b20a-466c-b681-9193d9a61b0d",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": null,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "USD",
+            "usdCents": 1500,
+            "wei": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "oliver-burke-2026-limited-36"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "limited",
+      "seasonYear": 2026,
+      "slug": "oliver-burke-2026-limited-36"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

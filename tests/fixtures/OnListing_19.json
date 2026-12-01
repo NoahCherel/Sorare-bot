@@ -2,28 +2,33 @@
   "anyCardWasUpdated": {
     "card": {
       "anyPlayer": {
-        "displayName": "Hüseyin Türkmen",
-        "slug": "huseyin-turkmen"
+        "displayName": "Thiago Fernández",
+        "slug": "thiago-cruz-fernandez"
       },
-      "inSeasonEligible": false,
+      "inSeasonEligible": true,
       "liveSingleSaleOffer": {
-        "id": "SingleSaleOffer:b80c498e-94f5-4865-9144-ae8096e9f41f",
+        "id": "SingleSaleOffer:184ff8da-39a8-4046-9cb2-65cdd09aaefe",
         "receiverSide": {
           "amounts": {
-            "eurCents": null
+            "eurCents": null,
+            "gbpCents": 150,
+            "lamport": null,
+            "referenceCurrency": "GBP",
+            "usdCents": null,
+            "wei": null
           }
         },
         "senderSide": {
           "anyCards": [
             {
-              "slug": "huseyin-turkmen-2024-limited-388"
+              "slug": "thiago-cruz-fernandez-2026-rare-67"
             }
           ]
         }
       },
-      "rarityTyped": "limited",
-      "seasonYear": 2024,
-      "slug": "huseyin-turkmen-2024-limited-388"
+      "rarityTyped": "rare",
+      "seasonYear": 2026,
+      "slug": "thiago-cruz-fernandez-2026-rare-67"
     },
     "eventType": "offer_event_opened"
   }

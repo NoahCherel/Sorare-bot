@@ -2,14 +2,33 @@
   "anyCardWasUpdated": {
     "card": {
       "anyPlayer": {
-        "displayName": "Immanuel Pherai",
-        "slug": "manuel-pherai"
+        "displayName": "Kanta Doi",
+        "slug": "kanta-doi"
       },
       "inSeasonEligible": false,
-      "liveSingleSaleOffer": null,
-      "rarityTyped": "rare",
-      "seasonYear": 2023,
-      "slug": "manuel-pherai-2023-rare-34"
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:6d797323-056b-4837-9a1b-31dc121f0660",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 47,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "kanta-doi-2024-limited-277"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "limited",
+      "seasonYear": 2024,
+      "slug": "kanta-doi-2024-limited-277"
     },
     "eventType": "offer_event_opened"
   }

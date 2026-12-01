@@ -1,0 +1,34 @@
+{
+  "tokenOfferWasUpdated": {
+    "id": "SingleSaleOffer:8661a2ac-5036-4d92-bf52-79fa600a6d9c",
+    "receiverSide": {
+      "amounts": {
+        "eurCents": 47,
+        "gbpCents": null,
+        "lamport": null,
+        "referenceCurrency": "EUR",
+        "usdCents": null,
+        "wei": null
+      },
+      "anyCards": []
+    },
+    "senderSide": {
+      "amounts": {
+        "eurCents": 0
+      },
+      "anyCards": [
+        {
+          "anyPlayer": {
+            "slug": "jaden-philogene-bidace"
+          },
+          "inSeasonEligible": false,
+          "rarityTyped": "limited",
+          "seasonYear": 2024,
+          "slug": "jaden-philogene-bidace-2024-limited-189"
+        }
+      ]
+    },
+    "status": "cancelled",
+    "type": "SINGLE_SALE_OFFER"
+  }
+}

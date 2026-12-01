@@ -1,9 +1,14 @@
 {
   "tokenOfferWasUpdated": {
-    "id": "SingleSaleOffer:e663789c-ed94-4d77-a76c-3bff820ccf49",
+    "id": "SingleSaleOffer:382470fd-d376-4717-896a-8be67c2f3a2a",
     "receiverSide": {
       "amounts": {
-        "eurCents": null
+        "eurCents": null,
+        "gbpCents": null,
+        "lamport": null,
+        "referenceCurrency": "USD",
+        "usdCents": 51,
+        "wei": null
       },
       "anyCards": []
     },
@@ -14,16 +19,16 @@
       "anyCards": [
         {
           "anyPlayer": {
-            "slug": "miguel-angel-navarro-zarate"
+            "slug": "cem-ustundag"
           },
           "inSeasonEligible": false,
           "rarityTyped": "limited",
-          "seasonYear": 2023,
-          "slug": "miguel-angel-navarro-zarate-2023-limited-248"
+          "seasonYear": 2024,
+          "slug": "cem-ustundag-2024-limited-458"
         }
       ]
     },
-    "status": "cancelled",
+    "status": "opened",
     "type": "SINGLE_SALE_OFFER"
   }
 }

@@ -1,9 +1,14 @@
 {
   "tokenOfferWasUpdated": {
-    "id": "SingleSaleOffer:b07f305b-27c6-4051-9371-c1001297e00c",
+    "id": "SingleSaleOffer:6e4f786d-db23-46ad-a9ed-7c6e9a04f822",
     "receiverSide": {
       "amounts": {
-        "eurCents": null
+        "eurCents": 158,
+        "gbpCents": 132,
+        "lamport": "24000000",
+        "referenceCurrency": "EUR",
+        "usdCents": 172,
+        "wei": "1100000000000000"
       },
       "anyCards": []
     },
@@ -14,16 +19,16 @@
       "anyCards": [
         {
           "anyPlayer": {
-            "slug": "daizen-maeda"
+            "slug": "josue-yamir-vergara-ortega"
           },
           "inSeasonEligible": true,
-          "rarityTyped": "rare",
+          "rarityTyped": "limited",
           "seasonYear": 2026,
-          "slug": "daizen-maeda-2026-rare-51"
+          "slug": "josue-yamir-vergara-ortega-2026-limited-310"
         }
       ]
     },
-    "status": "cancelled",
+    "status": "pending_migration",
     "type": "SINGLE_SALE_OFFER"
   }
 }

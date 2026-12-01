@@ -1,0 +1,74 @@
+{
+  "tokenOfferWasUpdated": {
+    "id": "DirectOffer:a9d40d78-61f5-4819-90b4-7533a05b9386",
+    "receiverSide": {
+      "amounts": {
+        "eurCents": 0,
+        "gbpCents": 0,
+        "lamport": "0",
+        "referenceCurrency": "WEI",
+        "usdCents": 0,
+        "wei": "0"
+      },
+      "anyCards": [
+        {
+          "slug": "tochukwu-nadi-2026-limited-446"
+        }
+      ]
+    },
+    "senderSide": {
+      "amounts": {
+        "eurCents": 0
+      },
+      "anyCards": [
+        {
+          "anyPlayer": {
+            "slug": "haissem-hassan"
+          },
+          "inSeasonEligible": false,
+          "rarityTyped": "limited",
+          "seasonYear": 2022,
+          "slug": "haissem-hassan-2022-limited-170"
+        },
+        {
+          "anyPlayer": {
+            "slug": "gaston-brugman"
+          },
+          "inSeasonEligible": false,
+          "rarityTyped": "limited",
+          "seasonYear": 2023,
+          "slug": "gaston-brugman-2023-limited-10"
+        },
+        {
+          "anyPlayer": {
+            "slug": "jubal-rocha-mendes-junior"
+          },
+          "inSeasonEligible": false,
+          "rarityTyped": "limited",
+          "seasonYear": 2024,
+          "slug": "jubal-rocha-mendes-junior-2024-limited-315"
+        },
+        {
+          "anyPlayer": {
+            "slug": "waniss-taibi"
+          },
+          "inSeasonEligible": false,
+          "rarityTyped": "limited",
+          "seasonYear": 2023,
+          "slug": "waniss-taibi-2023-limited-20"
+        },
+        {
+          "anyPlayer": {
+            "slug": "gabriel-osho"
+          },
+          "inSeasonEligible": false,
+          "rarityTyped": "limited",
+          "seasonYear": 2024,
+          "slug": "gabriel-osho-2024-limited-82"
+        }
+      ]
+    },
+    "status": "accepted",
+    "type": "DIRECT_OFFER"
+  }
+}

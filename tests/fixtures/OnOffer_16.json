@@ -1,9 +1,14 @@
 {
   "tokenOfferWasUpdated": {
-    "id": "SingleSaleOffer:d8484238-0a7d-4967-b839-b8f0a9b23b7e",
+    "id": "SingleSaleOffer:92929c8b-539f-4592-9a3c-60b497cfa109",
     "receiverSide": {
       "amounts": {
-        "eurCents": 47
+        "eurCents": 700,
+        "gbpCents": null,
+        "lamport": null,
+        "referenceCurrency": "EUR",
+        "usdCents": null,
+        "wei": null
       },
       "anyCards": []
     },
@@ -14,16 +19,16 @@
       "anyCards": [
         {
           "anyPlayer": {
-            "slug": "jacob-arroyave"
+            "slug": "pierre-kalulu-kyatengwa"
           },
-          "inSeasonEligible": true,
-          "rarityTyped": "limited",
-          "seasonYear": 2026,
-          "slug": "jacob-arroyave-2026-limited-10"
+          "inSeasonEligible": false,
+          "rarityTyped": "rare",
+          "seasonYear": 2023,
+          "slug": "pierre-kalulu-kyatengwa-2023-rare-45"
         }
       ]
     },
-    "status": "ready_for_scoring",
+    "status": "opened",
     "type": "SINGLE_SALE_OFFER"
   }
 }

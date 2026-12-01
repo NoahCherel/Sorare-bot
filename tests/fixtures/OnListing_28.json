@@ -2,28 +2,33 @@
   "anyCardWasUpdated": {
     "card": {
       "anyPlayer": {
-        "displayName": "Hikaru Ogawa",
-        "slug": "hikaru-ogawa"
+        "displayName": "Niko Sigur",
+        "slug": "niko-sigur"
       },
-      "inSeasonEligible": false,
+      "inSeasonEligible": true,
       "liveSingleSaleOffer": {
-        "id": "SingleSaleOffer:260a3d1e-2679-4815-b366-f8d7ac634c6a",
+        "id": "SingleSaleOffer:23c44b3d-e832-4e79-be80-d8245a0b2aff",
         "receiverSide": {
           "amounts": {
-            "eurCents": null
+            "eurCents": 447,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
           }
         },
         "senderSide": {
           "anyCards": [
             {
-              "slug": "hikaru-ogawa-2026-rare-1"
+              "slug": "niko-sigur-2026-rare-52"
             }
           ]
         }
       },
       "rarityTyped": "rare",
       "seasonYear": 2026,
-      "slug": "hikaru-ogawa-2026-rare-1"
+      "slug": "niko-sigur-2026-rare-52"
     },
     "eventType": "offer_event_opened"
   }

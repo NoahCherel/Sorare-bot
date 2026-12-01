@@ -2,14 +2,33 @@
   "anyCardWasUpdated": {
     "card": {
       "anyPlayer": {
-        "displayName": "Luuk Brouwers",
-        "slug": "luuk-brouwers"
+        "displayName": "Pere Pons",
+        "slug": "pere-pons-riera"
       },
-      "inSeasonEligible": true,
-      "liveSingleSaleOffer": null,
-      "rarityTyped": "limited",
-      "seasonYear": 2026,
-      "slug": "luuk-brouwers-2026-limited-150"
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:4d927065-3632-4a71-a7aa-38d256ba4e03",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": null,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "USD",
+            "usdCents": 55,
+            "wei": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "pere-pons-riera-2021-rare-52"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "rare",
+      "seasonYear": 2021,
+      "slug": "pere-pons-riera-2021-rare-52"
     },
     "eventType": "offer_event_opened"
   }

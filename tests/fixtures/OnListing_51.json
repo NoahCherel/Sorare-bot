@@ -1,0 +1,35 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Malcom Adu",
+        "slug": "malcom-abdulai-ares-djalo"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:acf30a58-30af-4625-a59e-3502d4179852",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 386,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "malcom-abdulai-ares-djalo-2025-limited-73"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "limited",
+      "seasonYear": 2025,
+      "slug": "malcom-abdulai-ares-djalo-2025-limited-73"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

@@ -2,28 +2,33 @@
   "anyCardWasUpdated": {
     "card": {
       "anyPlayer": {
-        "displayName": "Alexander Bah",
-        "slug": "alexander-hartmann-bah"
+        "displayName": "Kobe Cools",
+        "slug": "kobe-cools"
       },
       "inSeasonEligible": false,
       "liveSingleSaleOffer": {
-        "id": "SingleSaleOffer:f200ee59-11c0-4435-87a1-76a30f28cfe8",
+        "id": "SingleSaleOffer:ba529e9b-6d98-4e5d-aa41-4fd7a410855b",
         "receiverSide": {
           "amounts": {
-            "eurCents": 47
+            "eurCents": null,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "USD",
+            "usdCents": 55,
+            "wei": null
           }
         },
         "senderSide": {
           "anyCards": [
             {
-              "slug": "alexander-hartmann-bah-2025-limited-391"
+              "slug": "kobe-cools-2025-limited-212"
             }
           ]
         }
       },
       "rarityTyped": "limited",
       "seasonYear": 2025,
-      "slug": "alexander-hartmann-bah-2025-limited-391"
+      "slug": "kobe-cools-2025-limited-212"
     },
     "eventType": "offer_event_opened"
   }

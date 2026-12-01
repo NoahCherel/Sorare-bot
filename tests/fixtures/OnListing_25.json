@@ -2,28 +2,33 @@
   "anyCardWasUpdated": {
     "card": {
       "anyPlayer": {
-        "displayName": "Samuel Yépié Yépié",
-        "slug": "samuel-yepie-yepie"
+        "displayName": "Kaiky",
+        "slug": "kaiky-fernandes-melo"
       },
       "inSeasonEligible": false,
       "liveSingleSaleOffer": {
-        "id": "SingleSaleOffer:1156cbf8-a2d8-4905-8e88-e49d43238fc4",
+        "id": "SingleSaleOffer:0d2a2bd2-5b91-4f37-b396-cacd07610cb0",
         "receiverSide": {
           "amounts": {
-            "eurCents": null
+            "eurCents": null,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "USD",
+            "usdCents": 55,
+            "wei": null
           }
         },
         "senderSide": {
           "anyCards": [
             {
-              "slug": "samuel-yepie-yepie-2022-rare-6"
+              "slug": "kaiky-fernandes-melo-2022-limited-179"
             }
           ]
         }
       },
-      "rarityTyped": "rare",
+      "rarityTyped": "limited",
       "seasonYear": 2022,
-      "slug": "samuel-yepie-yepie-2022-rare-6"
+      "slug": "kaiky-fernandes-melo-2022-limited-179"
     },
     "eventType": "offer_event_opened"
   }

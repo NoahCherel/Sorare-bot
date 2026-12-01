@@ -1,9 +1,14 @@
 {
   "tokenOfferWasUpdated": {
-    "id": "SingleSaleOffer:fcd72ba8-e4ae-4f1f-aaeb-b6a3823c31a9",
+    "id": "SingleSaleOffer:5f81ceac-5d16-49cf-99f8-29a23633e32d",
     "receiverSide": {
       "amounts": {
-        "eurCents": 48
+        "eurCents": null,
+        "gbpCents": null,
+        "lamport": null,
+        "referenceCurrency": "USD",
+        "usdCents": 51,
+        "wei": null
       },
       "anyCards": []
     },
@@ -14,12 +19,12 @@
       "anyCards": [
         {
           "anyPlayer": {
-            "slug": "cesar-azpilicueta-tanco"
+            "slug": "inigo-lekue-martinez"
           },
           "inSeasonEligible": false,
           "rarityTyped": "limited",
-          "seasonYear": 2025,
-          "slug": "cesar-azpilicueta-tanco-2025-limited-23"
+          "seasonYear": 2024,
+          "slug": "inigo-lekue-martinez-2024-limited-158"
         }
       ]
     },

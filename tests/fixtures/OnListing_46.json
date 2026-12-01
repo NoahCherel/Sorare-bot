@@ -1,0 +1,35 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Jonas Hector",
+        "slug": "jonas-hector"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:c42cb832-5e15-4590-9232-6a78f2d492d1",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": null,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "USD",
+            "usdCents": 55,
+            "wei": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "jonas-hector-2022-limited-70"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "limited",
+      "seasonYear": 2022,
+      "slug": "jonas-hector-2022-limited-70"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

@@ -2,14 +2,33 @@
   "anyCardWasUpdated": {
     "card": {
       "anyPlayer": {
-        "displayName": "Lindon Selahi",
-        "slug": "lindon-selahi"
+        "displayName": "Takahiro Yanagi",
+        "slug": "takahiro-yanagi"
       },
       "inSeasonEligible": false,
-      "liveSingleSaleOffer": null,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:3827805c-b33f-4e0b-8d14-2646244e8dae",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 48,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "takahiro-yanagi-2021-limited-34"
+            }
+          ]
+        }
+      },
       "rarityTyped": "limited",
-      "seasonYear": 2022,
-      "slug": "lindon-selahi-2022-limited-316"
+      "seasonYear": 2021,
+      "slug": "takahiro-yanagi-2021-limited-34"
     },
     "eventType": "offer_event_opened"
   }

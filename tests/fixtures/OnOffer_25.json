@@ -1,9 +1,14 @@
 {
   "tokenOfferWasUpdated": {
-    "id": "SingleSaleOffer:b80c498e-94f5-4865-9144-ae8096e9f41f",
+    "id": "SingleSaleOffer:63cc9b3d-5861-44e8-8430-a34403cecec1",
     "receiverSide": {
       "amounts": {
-        "eurCents": null
+        "eurCents": 136,
+        "gbpCents": null,
+        "lamport": null,
+        "referenceCurrency": "EUR",
+        "usdCents": null,
+        "wei": null
       },
       "anyCards": []
     },
@@ -14,16 +19,16 @@
       "anyCards": [
         {
           "anyPlayer": {
-            "slug": "huseyin-turkmen"
+            "slug": "kevin-nicolas-ratti-fredes"
           },
           "inSeasonEligible": false,
           "rarityTyped": "limited",
-          "seasonYear": 2024,
-          "slug": "huseyin-turkmen-2024-limited-388"
+          "seasonYear": 2022,
+          "slug": "kevin-nicolas-ratti-fredes-2022-limited-475"
         }
       ]
     },
-    "status": "opened",
+    "status": "cancelled",
     "type": "SINGLE_SALE_OFFER"
   }
 }

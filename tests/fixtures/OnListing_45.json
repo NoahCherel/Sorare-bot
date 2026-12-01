@@ -1,0 +1,35 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Tomislav Kiš",
+        "slug": "tomislav-kis"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:43a8c559-3194-4130-a713-cc3b21edcddf",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": null,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "USD",
+            "usdCents": 79900,
+            "wei": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "tomislav-kis-2020-rare-11"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "rare",
+      "seasonYear": 2020,
+      "slug": "tomislav-kis-2020-rare-11"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Maxime Crépeau",
+        "slug": "maxime-crepeau"
+      },
+      "inSeasonEligible": true,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:4013492a-17e2-4624-82f2-71a2298b1154",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 1141,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "maxime-crepeau-2026-rare-26"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "rare",
+      "seasonYear": 2026,
+      "slug": "maxime-crepeau-2026-rare-26"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

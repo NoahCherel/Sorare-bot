@@ -1,0 +1,35 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Mamady Diambou",
+        "slug": "mamady-diambou"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:ec36d3c7-4c7f-4111-b96f-c8ecb8187be9",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 47,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "mamady-diambou-2024-limited-476"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "limited",
+      "seasonYear": 2024,
+      "slug": "mamady-diambou-2024-limited-476"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

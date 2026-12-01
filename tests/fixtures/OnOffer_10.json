@@ -1,9 +1,14 @@
 {
   "tokenOfferWasUpdated": {
-    "id": "SingleSaleOffer:78bccd55-9ed5-4324-80c0-c12a9f2ea41d",
+    "id": "SingleSaleOffer:6e4f786d-db23-46ad-a9ed-7c6e9a04f822",
     "receiverSide": {
       "amounts": {
-        "eurCents": 141
+        "eurCents": 158,
+        "gbpCents": 132,
+        "lamport": "24000000",
+        "referenceCurrency": "EUR",
+        "usdCents": 172,
+        "wei": "1100000000000000"
       },
       "anyCards": []
     },
@@ -14,16 +19,16 @@
       "anyCards": [
         {
           "anyPlayer": {
-            "slug": "enzo-jeremias-fernandez"
+            "slug": "josue-yamir-vergara-ortega"
           },
-          "inSeasonEligible": false,
+          "inSeasonEligible": true,
           "rarityTyped": "limited",
-          "seasonYear": 2024,
-          "slug": "enzo-jeremias-fernandez-2024-limited-230"
+          "seasonYear": 2026,
+          "slug": "josue-yamir-vergara-ortega-2026-limited-310"
         }
       ]
     },
-    "status": "accepted",
+    "status": "settlable",
     "type": "SINGLE_SALE_OFFER"
   }
 }

@@ -2,14 +2,33 @@
   "anyCardWasUpdated": {
     "card": {
       "anyPlayer": {
-        "displayName": "Michael Olise",
-        "slug": "michael-olise"
+        "displayName": "Kim Dong-Hyun",
+        "slug": "dong-hyun-kim"
       },
       "inSeasonEligible": false,
-      "liveSingleSaleOffer": null,
-      "rarityTyped": "limited",
-      "seasonYear": 2025,
-      "slug": "michael-olise-2025-limited-344"
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:dc5690ef-0693-4193-8387-b797a9ddaba5",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 47,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "dong-hyun-kim-2020-rare-31"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "rare",
+      "seasonYear": 2020,
+      "slug": "dong-hyun-kim-2020-rare-31"
     },
     "eventType": "offer_event_opened"
   }

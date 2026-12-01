@@ -1,9 +1,14 @@
 {
   "tokenOfferWasUpdated": {
-    "id": "SingleSaleOffer:e781a9cd-d5df-4262-a04b-0dfb819149df",
+    "id": "SingleSaleOffer:c0cef9c3-f1c9-49df-94af-c8ed4e62eaab",
     "receiverSide": {
       "amounts": {
-        "eurCents": 45
+        "eurCents": 120,
+        "gbpCents": null,
+        "lamport": null,
+        "referenceCurrency": "EUR",
+        "usdCents": null,
+        "wei": null
       },
       "anyCards": []
     },
@@ -14,16 +19,16 @@
       "anyCards": [
         {
           "anyPlayer": {
-            "slug": "maximiliano-nicol-moralez"
+            "slug": "soufian-el-faouzi"
           },
-          "inSeasonEligible": true,
+          "inSeasonEligible": false,
           "rarityTyped": "limited",
-          "seasonYear": 2026,
-          "slug": "maximiliano-nicol-moralez-2026-limited-240"
+          "seasonYear": 2025,
+          "slug": "soufian-el-faouzi-2025-limited-523"
         }
       ]
     },
-    "status": "accepted",
+    "status": "opened",
     "type": "SINGLE_SALE_OFFER"
   }
 }

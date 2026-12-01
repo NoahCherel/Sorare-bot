@@ -1,0 +1,35 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Federico Dimarco",
+        "slug": "federico-dimarco"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:c0299655-e08a-4d07-a534-b57c6b6404ec",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": null,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "WEI",
+            "usdCents": null,
+            "wei": "9400000000000000"
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "federico-dimarco-2021-limited-293"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "limited",
+      "seasonYear": 2021,
+      "slug": "federico-dimarco-2021-limited-293"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

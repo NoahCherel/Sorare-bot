@@ -1,9 +1,14 @@
 {
   "tokenOfferWasUpdated": {
-    "id": "SingleSaleOffer:1d209991-53f4-4edb-90bf-46985c11918f",
+    "id": "SingleSaleOffer:0a676084-864a-413f-a2ff-d04f3a65049b",
     "receiverSide": {
       "amounts": {
-        "eurCents": null
+        "eurCents": 48,
+        "gbpCents": null,
+        "lamport": null,
+        "referenceCurrency": "EUR",
+        "usdCents": null,
+        "wei": null
       },
       "anyCards": []
     },
@@ -14,16 +19,16 @@
       "anyCards": [
         {
           "anyPlayer": {
-            "slug": "rafel-bauza-sureda"
+            "slug": "lucas-michal"
           },
-          "inSeasonEligible": true,
-          "rarityTyped": "super_rare",
-          "seasonYear": 2026,
-          "slug": "rafel-bauza-sureda-2026-super_rare-4"
+          "inSeasonEligible": false,
+          "rarityTyped": "limited",
+          "seasonYear": 2025,
+          "slug": "lucas-michal-2025-limited-447"
         }
       ]
     },
-    "status": "cancelled",
+    "status": "opened",
     "type": "SINGLE_SALE_OFFER"
   }
 }

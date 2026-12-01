@@ -2,28 +2,33 @@
   "anyCardWasUpdated": {
     "card": {
       "anyPlayer": {
-        "displayName": "António Silva",
-        "slug": "antonio-joao-pereira-albuquerque-tavares-silva"
+        "displayName": "Sam Johnstone",
+        "slug": "sam-johnstone"
       },
       "inSeasonEligible": true,
       "liveSingleSaleOffer": {
-        "id": "SingleSaleOffer:ad0c92b7-8fa3-4ed9-bc9a-787721e67cdc",
+        "id": "SingleSaleOffer:934d82fa-847b-4f65-9f5c-bce908383292",
         "receiverSide": {
           "amounts": {
-            "eurCents": 3900
+            "eurCents": 575,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
           }
         },
         "senderSide": {
           "anyCards": [
             {
-              "slug": "antonio-joao-pereira-albuquerque-tavares-silva-2026-rare-59"
+              "slug": "sam-johnstone-2026-limited-609"
             }
           ]
         }
       },
-      "rarityTyped": "rare",
+      "rarityTyped": "limited",
       "seasonYear": 2026,
-      "slug": "antonio-joao-pereira-albuquerque-tavares-silva-2026-rare-59"
+      "slug": "sam-johnstone-2026-limited-609"
     },
     "eventType": "offer_event_opened"
   }

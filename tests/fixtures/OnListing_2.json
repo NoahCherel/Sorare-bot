@@ -2,14 +2,33 @@
   "anyCardWasUpdated": {
     "card": {
       "anyPlayer": {
-        "displayName": "Paulo Dybala",
-        "slug": "paulo-bruno-exequiel-dybala"
+        "displayName": "Yugo Tatsuta",
+        "slug": "yugo-tatsuta"
       },
       "inSeasonEligible": false,
-      "liveSingleSaleOffer": null,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:a9e6e2ec-28da-4a58-879d-8412e1e68c44",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 48,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "yugo-tatsuta-2026-limited-34"
+            }
+          ]
+        }
+      },
       "rarityTyped": "limited",
-      "seasonYear": 2021,
-      "slug": "paulo-bruno-exequiel-dybala-2021-limited-187"
+      "seasonYear": 2026,
+      "slug": "yugo-tatsuta-2026-limited-34"
     },
     "eventType": "offer_event_opened"
   }

@@ -1,9 +1,14 @@
 {
   "tokenOfferWasUpdated": {
-    "id": "SingleSaleOffer:6d5c50ee-d49a-4c53-9ae2-5147695d2cd4",
+    "id": "SingleSaleOffer:edd81cb3-60d8-43cd-a978-18237c9d0731",
     "receiverSide": {
       "amounts": {
-        "eurCents": 45
+        "eurCents": null,
+        "gbpCents": null,
+        "lamport": null,
+        "referenceCurrency": "USD",
+        "usdCents": 51,
+        "wei": null
       },
       "anyCards": []
     },
@@ -14,16 +19,16 @@
       "anyCards": [
         {
           "anyPlayer": {
-            "slug": "aiden-o-neill"
+            "slug": "abdoulaye-toure-1994-03-03"
           },
-          "inSeasonEligible": true,
+          "inSeasonEligible": false,
           "rarityTyped": "limited",
-          "seasonYear": 2026,
-          "slug": "aiden-o-neill-2026-limited-116"
+          "seasonYear": 2024,
+          "slug": "abdoulaye-toure-1994-03-03-2024-limited-364"
         }
       ]
     },
-    "status": "accepted",
+    "status": "cancelled",
     "type": "SINGLE_SALE_OFFER"
   }
 }

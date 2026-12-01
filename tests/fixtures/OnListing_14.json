@@ -2,28 +2,33 @@
   "anyCardWasUpdated": {
     "card": {
       "anyPlayer": {
-        "displayName": "Kento Hamasaki",
-        "slug": "kento-hamasaki"
+        "displayName": "Giulian Biancone",
+        "slug": "giulian-biancone"
       },
-      "inSeasonEligible": false,
+      "inSeasonEligible": true,
       "liveSingleSaleOffer": {
-        "id": "SingleSaleOffer:05c2b83d-05a6-48d7-bf40-7454f37e8a22",
+        "id": "SingleSaleOffer:54666c92-434f-46be-aae6-0f96f083aea8",
         "receiverSide": {
           "amounts": {
-            "eurCents": 47
+            "eurCents": 302,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
           }
         },
         "senderSide": {
           "anyCards": [
             {
-              "slug": "kento-hamasaki-2026-limited-209"
+              "slug": "giulian-biancone-2026-limited-653"
             }
           ]
         }
       },
       "rarityTyped": "limited",
       "seasonYear": 2026,
-      "slug": "kento-hamasaki-2026-limited-209"
+      "slug": "giulian-biancone-2026-limited-653"
     },
     "eventType": "offer_event_opened"
   }

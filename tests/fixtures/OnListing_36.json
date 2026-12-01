@@ -1,0 +1,35 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Denso Kasius",
+        "slug": "denso-kasius"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:0b092b5d-5b0b-404f-9444-83bedb529b51",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 2134,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "denso-kasius-2025-limited-201"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "limited",
+      "seasonYear": 2025,
+      "slug": "denso-kasius-2025-limited-201"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

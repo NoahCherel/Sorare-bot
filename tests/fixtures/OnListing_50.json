@@ -1,0 +1,35 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Gregore",
+        "slug": "gregore-magalhaes-silva"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:f8aaaec5-ea30-4a1d-b471-404d5f97d984",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 48,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "gregore-magalhaes-silva-2022-limited-87"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "limited",
+      "seasonYear": 2022,
+      "slug": "gregore-magalhaes-silva-2022-limited-87"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

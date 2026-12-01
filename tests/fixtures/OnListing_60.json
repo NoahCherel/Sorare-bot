@@ -1,0 +1,35 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Robin Knoche",
+        "slug": "robin-knoche"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:69f4f11d-f58b-4243-a5c7-7274ab9db7c8",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 47,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "robin-knoche-2023-rare-13"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "rare",
+      "seasonYear": 2023,
+      "slug": "robin-knoche-2023-rare-13"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

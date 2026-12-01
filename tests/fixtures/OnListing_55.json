@@ -1,0 +1,35 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Bambasé Conté",
+        "slug": "bambase-conte"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:36513d6b-2d65-40e4-864d-8458a9116ad2",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 128,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "bambase-conte-2024-rare-8"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "rare",
+      "seasonYear": 2024,
+      "slug": "bambase-conte-2024-rare-8"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

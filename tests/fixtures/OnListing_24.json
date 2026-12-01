@@ -2,28 +2,33 @@
   "anyCardWasUpdated": {
     "card": {
       "anyPlayer": {
-        "displayName": "Daizen Maeda",
-        "slug": "daizen-maeda"
+        "displayName": "Joseph Hugill",
+        "slug": "joe-hugill"
       },
       "inSeasonEligible": true,
       "liveSingleSaleOffer": {
-        "id": "SingleSaleOffer:69d15561-846f-401a-92a9-4e2b40944ff9",
+        "id": "SingleSaleOffer:dda066a7-d466-48a5-813f-60d782223054",
         "receiverSide": {
           "amounts": {
-            "eurCents": null
+            "eurCents": 551,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
           }
         },
         "senderSide": {
           "anyCards": [
             {
-              "slug": "daizen-maeda-2026-rare-51"
+              "slug": "joe-hugill-2026-rare-23"
             }
           ]
         }
       },
       "rarityTyped": "rare",
       "seasonYear": 2026,
-      "slug": "daizen-maeda-2026-rare-51"
+      "slug": "joe-hugill-2026-rare-23"
     },
     "eventType": "offer_event_opened"
   }

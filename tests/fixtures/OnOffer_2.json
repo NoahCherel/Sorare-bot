@@ -1,9 +1,14 @@
 {
   "tokenOfferWasUpdated": {
-    "id": "SingleSaleOffer:7bfc06cf-68e6-4aca-9c34-23f63ac401a3",
+    "id": "SingleSaleOffer:934d82fa-847b-4f65-9f5c-bce908383292",
     "receiverSide": {
       "amounts": {
-        "eurCents": null
+        "eurCents": 575,
+        "gbpCents": null,
+        "lamport": null,
+        "referenceCurrency": "EUR",
+        "usdCents": null,
+        "wei": null
       },
       "anyCards": []
     },
@@ -14,16 +19,16 @@
       "anyCards": [
         {
           "anyPlayer": {
-            "slug": "isaac-cofie"
+            "slug": "sam-johnstone"
           },
-          "inSeasonEligible": false,
+          "inSeasonEligible": true,
           "rarityTyped": "limited",
-          "seasonYear": 2022,
-          "slug": "isaac-cofie-2022-limited-43"
+          "seasonYear": 2026,
+          "slug": "sam-johnstone-2026-limited-609"
         }
       ]
     },
-    "status": "cancelled",
+    "status": "opened",
     "type": "SINGLE_SALE_OFFER"
   }
 }

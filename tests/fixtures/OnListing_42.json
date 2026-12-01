@@ -1,0 +1,35 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Antonio Blanco",
+        "slug": "antonio-blanco-conde"
+      },
+      "inSeasonEligible": true,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:f52bf709-1f8e-4e09-bc85-480510c1ce3b",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": null,
+            "gbpCents": 300,
+            "lamport": null,
+            "referenceCurrency": "GBP",
+            "usdCents": null,
+            "wei": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "antonio-blanco-conde-2026-rare-57"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "rare",
+      "seasonYear": 2026,
+      "slug": "antonio-blanco-conde-2026-rare-57"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

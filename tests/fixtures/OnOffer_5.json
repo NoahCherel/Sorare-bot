@@ -1,9 +1,14 @@
 {
   "tokenOfferWasUpdated": {
-    "id": "SingleSaleOffer:2aca31bf-3486-445f-bab1-260876e92b27",
+    "id": "SingleSaleOffer:042b1856-de57-46f0-8857-ae401fd9c802",
     "receiverSide": {
       "amounts": {
-        "eurCents": 1051
+        "eurCents": 184,
+        "gbpCents": null,
+        "lamport": null,
+        "referenceCurrency": "EUR",
+        "usdCents": null,
+        "wei": null
       },
       "anyCards": []
     },
@@ -14,16 +19,16 @@
       "anyCards": [
         {
           "anyPlayer": {
-            "slug": "yann-sommer"
+            "slug": "juan-ignacio-martin-nardoni"
           },
           "inSeasonEligible": false,
           "rarityTyped": "limited",
-          "seasonYear": 2021,
-          "slug": "yann-sommer-2021-limited-172"
+          "seasonYear": 2025,
+          "slug": "juan-ignacio-martin-nardoni-2025-limited-69"
         }
       ]
     },
-    "status": "cancelled",
+    "status": "opened",
     "type": "SINGLE_SALE_OFFER"
   }
 }

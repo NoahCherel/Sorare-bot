@@ -2,14 +2,33 @@
   "anyCardWasUpdated": {
     "card": {
       "anyPlayer": {
-        "displayName": "Manolis Saliakas",
-        "slug": "manolis-saliakas"
+        "displayName": "Ibrahima Sissoko",
+        "slug": "ibrahima-sissoko"
       },
       "inSeasonEligible": false,
-      "liveSingleSaleOffer": null,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:c7e5abd1-d886-4b9c-90bc-03ac146532a2",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 47,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "ibrahima-sissoko-2024-limited-627"
+            }
+          ]
+        }
+      },
       "rarityTyped": "limited",
-      "seasonYear": 2022,
-      "slug": "manolis-saliakas-2022-limited-46"
+      "seasonYear": 2024,
+      "slug": "ibrahima-sissoko-2024-limited-627"
     },
     "eventType": "offer_event_opened"
   }

@@ -1,9 +1,14 @@
 {
   "tokenOfferWasUpdated": {
-    "id": "SingleSaleOffer:d8484238-0a7d-4967-b839-b8f0a9b23b7e",
+    "id": "SingleSaleOffer:6737a397-28ec-48f4-9caa-ea4bfe3284c2",
     "receiverSide": {
       "amounts": {
-        "eurCents": 47
+        "eurCents": null,
+        "gbpCents": null,
+        "lamport": null,
+        "referenceCurrency": "WEI",
+        "usdCents": null,
+        "wei": "10500000000000000"
       },
       "anyCards": []
     },
@@ -14,16 +19,16 @@
       "anyCards": [
         {
           "anyPlayer": {
-            "slug": "jacob-arroyave"
+            "slug": "diogo-meireles-costa"
           },
-          "inSeasonEligible": true,
+          "inSeasonEligible": false,
           "rarityTyped": "limited",
-          "seasonYear": 2026,
-          "slug": "jacob-arroyave-2026-limited-10"
+          "seasonYear": 2023,
+          "slug": "diogo-meireles-costa-2023-limited-163"
         }
       ]
     },
-    "status": "pending_migration",
+    "status": "cancelled",
     "type": "SINGLE_SALE_OFFER"
   }
 }

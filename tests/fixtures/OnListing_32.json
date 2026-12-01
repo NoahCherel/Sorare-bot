@@ -1,0 +1,35 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Diogo Costa",
+        "slug": "diogo-meireles-costa"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:37243fcf-4706-49da-8189-7951bb65e2ab",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": null,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "WEI",
+            "usdCents": null,
+            "wei": "10400000000000000"
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "diogo-meireles-costa-2023-limited-163"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "limited",
+      "seasonYear": 2023,
+      "slug": "diogo-meireles-costa-2023-limited-163"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

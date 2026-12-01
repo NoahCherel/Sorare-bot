@@ -1,9 +1,14 @@
 {
   "tokenOfferWasUpdated": {
-    "id": "SingleSaleOffer:c9aad83e-8205-46b1-a652-2ec689035911",
+    "id": "SingleSaleOffer:c7e5abd1-d886-4b9c-90bc-03ac146532a2",
     "receiverSide": {
       "amounts": {
-        "eurCents": 123
+        "eurCents": 47,
+        "gbpCents": null,
+        "lamport": null,
+        "referenceCurrency": "EUR",
+        "usdCents": null,
+        "wei": null
       },
       "anyCards": []
     },
@@ -14,16 +19,16 @@
       "anyCards": [
         {
           "anyPlayer": {
-            "slug": "tian-nai-koren"
+            "slug": "ibrahima-sissoko"
           },
-          "inSeasonEligible": true,
+          "inSeasonEligible": false,
           "rarityTyped": "limited",
-          "seasonYear": 2026,
-          "slug": "tian-nai-koren-2026-limited-374"
+          "seasonYear": 2024,
+          "slug": "ibrahima-sissoko-2024-limited-627"
         }
       ]
     },
-    "status": "accepted",
+    "status": "opened",
     "type": "SINGLE_SALE_OFFER"
   }
 }

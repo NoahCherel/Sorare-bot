@@ -1,0 +1,35 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Rúben Dias",
+        "slug": "ruben-santos-gato-alves-dias"
+      },
+      "inSeasonEligible": true,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:972a0626-c92e-42a3-b360-69e92eaaf630",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 2689,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "ruben-santos-gato-alves-dias-2026-rare-43"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "rare",
+      "seasonYear": 2026,
+      "slug": "ruben-santos-gato-alves-dias-2026-rare-43"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

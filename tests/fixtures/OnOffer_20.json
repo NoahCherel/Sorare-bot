@@ -1,9 +1,14 @@
 {
   "tokenOfferWasUpdated": {
-    "id": "SingleSaleOffer:0e96d485-cd0a-4ba8-a693-3d4a5d35b72b",
+    "id": "SingleSaleOffer:54666c92-434f-46be-aae6-0f96f083aea8",
     "receiverSide": {
       "amounts": {
-        "eurCents": 539
+        "eurCents": 302,
+        "gbpCents": null,
+        "lamport": null,
+        "referenceCurrency": "EUR",
+        "usdCents": null,
+        "wei": null
       },
       "anyCards": []
     },
@@ -14,16 +19,16 @@
       "anyCards": [
         {
           "anyPlayer": {
-            "slug": "tarik-muharemovic"
+            "slug": "giulian-biancone"
           },
           "inSeasonEligible": true,
           "rarityTyped": "limited",
           "seasonYear": 2026,
-          "slug": "tarik-muharemovic-2026-limited-157"
+          "slug": "giulian-biancone-2026-limited-653"
         }
       ]
     },
-    "status": "pending_migration",
+    "status": "opened",
     "type": "SINGLE_SALE_OFFER"
   }
 }

@@ -1,0 +1,34 @@
+{
+  "tokenOfferWasUpdated": {
+    "id": "SingleSaleOffer:d965b6e0-37c9-4abb-aebb-fda0ff2c4d3d",
+    "receiverSide": {
+      "amounts": {
+        "eurCents": 48,
+        "gbpCents": null,
+        "lamport": null,
+        "referenceCurrency": "EUR",
+        "usdCents": null,
+        "wei": null
+      },
+      "anyCards": []
+    },
+    "senderSide": {
+      "amounts": {
+        "eurCents": 0
+      },
+      "anyCards": [
+        {
+          "anyPlayer": {
+            "slug": "manuel-emilio-palacios-murillo"
+          },
+          "inSeasonEligible": false,
+          "rarityTyped": "limited",
+          "seasonYear": 2021,
+          "slug": "manuel-emilio-palacios-murillo-2021-limited-128"
+        }
+      ]
+    },
+    "status": "opened",
+    "type": "SINGLE_SALE_OFFER"
+  }
+}

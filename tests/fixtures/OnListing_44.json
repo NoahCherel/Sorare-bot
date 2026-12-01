@@ -1,0 +1,35 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Christopher Rigg",
+        "slug": "christopher-rigg"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:ba485a7a-5a26-4a8b-91c3-b8d83faba68c",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 523,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "christopher-rigg-2025-limited-143"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "limited",
+      "seasonYear": 2025,
+      "slug": "christopher-rigg-2025-limited-143"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

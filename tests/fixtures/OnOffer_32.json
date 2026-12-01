@@ -1,0 +1,34 @@
+{
+  "tokenOfferWasUpdated": {
+    "id": "SingleSaleOffer:efcce66b-6a9a-40ad-969e-601150c23d76",
+    "receiverSide": {
+      "amounts": {
+        "eurCents": 48,
+        "gbpCents": null,
+        "lamport": null,
+        "referenceCurrency": "EUR",
+        "usdCents": null,
+        "wei": null
+      },
+      "anyCards": []
+    },
+    "senderSide": {
+      "amounts": {
+        "eurCents": 0
+      },
+      "anyCards": [
+        {
+          "anyPlayer": {
+            "slug": "luis-miguel-sanchez-benitez"
+          },
+          "inSeasonEligible": false,
+          "rarityTyped": "limited",
+          "seasonYear": 2023,
+          "slug": "luis-miguel-sanchez-benitez-2023-limited-132"
+        }
+      ]
+    },
+    "status": "opened",
+    "type": "SINGLE_SALE_OFFER"
+  }
+}

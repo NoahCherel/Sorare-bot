@@ -1,0 +1,34 @@
+{
+  "tokenOfferWasUpdated": {
+    "id": "SingleSaleOffer:0b092b5d-5b0b-404f-9444-83bedb529b51",
+    "receiverSide": {
+      "amounts": {
+        "eurCents": 2134,
+        "gbpCents": null,
+        "lamport": null,
+        "referenceCurrency": "EUR",
+        "usdCents": null,
+        "wei": null
+      },
+      "anyCards": []
+    },
+    "senderSide": {
+      "amounts": {
+        "eurCents": 0
+      },
+      "anyCards": [
+        {
+          "anyPlayer": {
+            "slug": "denso-kasius"
+          },
+          "inSeasonEligible": false,
+          "rarityTyped": "limited",
+          "seasonYear": 2025,
+          "slug": "denso-kasius-2025-limited-201"
+        }
+      ]
+    },
+    "status": "opened",
+    "type": "SINGLE_SALE_OFFER"
+  }
+}

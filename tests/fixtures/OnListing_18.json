@@ -2,14 +2,33 @@
   "anyCardWasUpdated": {
     "card": {
       "anyPlayer": {
-        "displayName": "Hiroki Akiyama",
-        "slug": "hiroki-akiyama"
+        "displayName": "Ladislav Krejčí",
+        "slug": "ladislav-krejci"
       },
       "inSeasonEligible": false,
-      "liveSingleSaleOffer": null,
-      "rarityTyped": "rare",
-      "seasonYear": 2024,
-      "slug": "hiroki-akiyama-2024-rare-34"
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:be600a19-2c48-4159-acf9-bc72a2325b6d",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 1226,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "ladislav-krejci-2025-limited-127"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "limited",
+      "seasonYear": 2025,
+      "slug": "ladislav-krejci-2025-limited-127"
     },
     "eventType": "offer_event_opened"
   }

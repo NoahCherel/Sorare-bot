@@ -2,28 +2,33 @@
   "anyCardWasUpdated": {
     "card": {
       "anyPlayer": {
-        "displayName": "Kazımcan Karataş",
-        "slug": "kazimcan-karatas"
+        "displayName": "Luismi Sánchez",
+        "slug": "luis-miguel-sanchez-benitez"
       },
       "inSeasonEligible": false,
       "liveSingleSaleOffer": {
-        "id": "SingleSaleOffer:762d6dcd-8596-4b1a-880d-c4d7d3f43466",
+        "id": "SingleSaleOffer:efcce66b-6a9a-40ad-969e-601150c23d76",
         "receiverSide": {
           "amounts": {
-            "eurCents": null
+            "eurCents": 48,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
           }
         },
         "senderSide": {
           "anyCards": [
             {
-              "slug": "kazimcan-karatas-2023-limited-16"
+              "slug": "luis-miguel-sanchez-benitez-2023-limited-132"
             }
           ]
         }
       },
       "rarityTyped": "limited",
       "seasonYear": 2023,
-      "slug": "kazimcan-karatas-2023-limited-16"
+      "slug": "luis-miguel-sanchez-benitez-2023-limited-132"
     },
     "eventType": "offer_event_opened"
   }

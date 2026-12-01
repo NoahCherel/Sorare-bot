@@ -1,9 +1,14 @@
 {
   "tokenOfferWasUpdated": {
-    "id": "SingleSaleOffer:faa6d79c-8f66-45a3-a0f3-d226beec6cc8",
+    "id": "SingleSaleOffer:ffd18700-eecc-4c06-887c-7ac58d0264e3",
     "receiverSide": {
       "amounts": {
-        "eurCents": null
+        "eurCents": 48,
+        "gbpCents": null,
+        "lamport": null,
+        "referenceCurrency": "EUR",
+        "usdCents": null,
+        "wei": null
       },
       "anyCards": []
     },
@@ -14,16 +19,16 @@
       "anyCards": [
         {
           "anyPlayer": {
-            "slug": "lyle-foster"
+            "slug": "gabriel-rafael-fuentes-gomez"
           },
           "inSeasonEligible": false,
-          "rarityTyped": "super_rare",
-          "seasonYear": 2025,
-          "slug": "lyle-foster-2025-super_rare-6"
+          "rarityTyped": "limited",
+          "seasonYear": 2022,
+          "slug": "gabriel-rafael-fuentes-gomez-2022-limited-229"
         }
       ]
     },
-    "status": "cancelled",
+    "status": "opened",
     "type": "SINGLE_SALE_OFFER"
   }
 }

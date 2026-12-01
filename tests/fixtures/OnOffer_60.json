@@ -1,0 +1,34 @@
+{
+  "tokenOfferWasUpdated": {
+    "id": "SingleSaleOffer:f49cff3d-f34a-454a-b2b9-916a84e0c194",
+    "receiverSide": {
+      "amounts": {
+        "eurCents": 125,
+        "gbpCents": 104,
+        "lamport": "19000000",
+        "referenceCurrency": "EUR",
+        "usdCents": 136,
+        "wei": "800000000000000"
+      },
+      "anyCards": []
+    },
+    "senderSide": {
+      "amounts": {
+        "eurCents": 0
+      },
+      "anyCards": [
+        {
+          "anyPlayer": {
+            "slug": "jose-artur-de-lima-junior"
+          },
+          "inSeasonEligible": true,
+          "rarityTyped": "limited",
+          "seasonYear": 2026,
+          "slug": "jose-artur-de-lima-junior-2026-limited-475"
+        }
+      ]
+    },
+    "status": "settlable",
+    "type": "SINGLE_SALE_OFFER"
+  }
+}

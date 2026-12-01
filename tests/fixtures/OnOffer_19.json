@@ -1,9 +1,14 @@
 {
   "tokenOfferWasUpdated": {
-    "id": "SingleSaleOffer:1b7bb0e0-8ac5-4205-aaed-b52016d10030",
+    "id": "SingleSaleOffer:3827805c-b33f-4e0b-8d14-2646244e8dae",
     "receiverSide": {
       "amounts": {
-        "eurCents": 46
+        "eurCents": 48,
+        "gbpCents": null,
+        "lamport": null,
+        "referenceCurrency": "EUR",
+        "usdCents": null,
+        "wei": null
       },
       "anyCards": []
     },
@@ -14,16 +19,16 @@
       "anyCards": [
         {
           "anyPlayer": {
-            "slug": "brooks-lennon"
+            "slug": "takahiro-yanagi"
           },
           "inSeasonEligible": false,
           "rarityTyped": "limited",
-          "seasonYear": 2024,
-          "slug": "brooks-lennon-2024-limited-32"
+          "seasonYear": 2021,
+          "slug": "takahiro-yanagi-2021-limited-34"
         }
       ]
     },
-    "status": "cancelled",
+    "status": "opened",
     "type": "SINGLE_SALE_OFFER"
   }
 }

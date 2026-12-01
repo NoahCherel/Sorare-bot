@@ -2,28 +2,33 @@
   "anyCardWasUpdated": {
     "card": {
       "anyPlayer": {
-        "displayName": "Jakob Breum",
-        "slug": "jakob-breum-martinsen"
+        "displayName": "Phillip Tietz",
+        "slug": "phillip-tietz"
       },
-      "inSeasonEligible": false,
+      "inSeasonEligible": true,
       "liveSingleSaleOffer": {
-        "id": "SingleSaleOffer:c4be6d61-424c-4f4b-9f5b-dab4c7535b81",
+        "id": "SingleSaleOffer:75cf998e-d6e1-453a-a2cf-4f50a1997745",
         "receiverSide": {
           "amounts": {
-            "eurCents": 159
+            "eurCents": 301,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
           }
         },
         "senderSide": {
           "anyCards": [
             {
-              "slug": "jakob-breum-martinsen-2025-limited-171"
+              "slug": "phillip-tietz-2026-limited-444"
             }
           ]
         }
       },
       "rarityTyped": "limited",
-      "seasonYear": 2025,
-      "slug": "jakob-breum-martinsen-2025-limited-171"
+      "seasonYear": 2026,
+      "slug": "phillip-tietz-2026-limited-444"
     },
     "eventType": "offer_event_opened"
   }

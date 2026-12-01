@@ -1,9 +1,14 @@
 {
   "tokenOfferWasUpdated": {
-    "id": "SingleSaleOffer:abebc5b9-69bd-436a-a243-d3771732c3d3",
+    "id": "SingleSaleOffer:e8ad671b-abe5-4671-9f52-dd3f6d18b3a6",
     "receiverSide": {
       "amounts": {
-        "eurCents": 315
+        "eurCents": 47,
+        "gbpCents": null,
+        "lamport": null,
+        "referenceCurrency": "EUR",
+        "usdCents": null,
+        "wei": null
       },
       "anyCards": []
     },
@@ -14,16 +19,16 @@
       "anyCards": [
         {
           "anyPlayer": {
-            "slug": "edvard-sandvik-tagseth"
+            "slug": "tim-coremans"
           },
-          "inSeasonEligible": true,
+          "inSeasonEligible": false,
           "rarityTyped": "limited",
-          "seasonYear": 2026,
-          "slug": "edvard-sandvik-tagseth-2026-limited-335"
+          "seasonYear": 2022,
+          "slug": "tim-coremans-2022-limited-7"
         }
       ]
     },
-    "status": "cancelled",
+    "status": "opened",
     "type": "SINGLE_SALE_OFFER"
   }
 }

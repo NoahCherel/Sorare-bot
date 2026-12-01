@@ -1,9 +1,14 @@
 {
   "tokenOfferWasUpdated": {
-    "id": "SingleSaleOffer:83780e26-4686-428a-b89c-d93b10e229f9",
+    "id": "SingleSaleOffer:75cf998e-d6e1-453a-a2cf-4f50a1997745",
     "receiverSide": {
       "amounts": {
-        "eurCents": 179
+        "eurCents": 301,
+        "gbpCents": null,
+        "lamport": null,
+        "referenceCurrency": "EUR",
+        "usdCents": null,
+        "wei": null
       },
       "anyCards": []
     },
@@ -14,16 +19,16 @@
       "anyCards": [
         {
           "anyPlayer": {
-            "slug": "yann-gboho"
+            "slug": "phillip-tietz"
           },
           "inSeasonEligible": true,
           "rarityTyped": "limited",
           "seasonYear": 2026,
-          "slug": "yann-gboho-2026-limited-397"
+          "slug": "phillip-tietz-2026-limited-444"
         }
       ]
     },
-    "status": "accepted",
+    "status": "opened",
     "type": "SINGLE_SALE_OFFER"
   }
 }

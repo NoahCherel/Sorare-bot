@@ -1,9 +1,14 @@
 {
   "tokenOfferWasUpdated": {
-    "id": "SingleSaleOffer:058fc187-bb13-40e1-a8fa-4908963de536",
+    "id": "SingleSaleOffer:f05f2280-d173-43cd-be52-226378e38b22",
     "receiverSide": {
       "amounts": {
-        "eurCents": 276
+        "eurCents": null,
+        "gbpCents": null,
+        "lamport": null,
+        "referenceCurrency": "USD",
+        "usdCents": 51,
+        "wei": null
       },
       "anyCards": []
     },
@@ -14,12 +19,12 @@
       "anyCards": [
         {
           "anyPlayer": {
-            "slug": "kevin-van-den-kerkhof"
+            "slug": "josh-eccles"
           },
-          "inSeasonEligible": true,
+          "inSeasonEligible": false,
           "rarityTyped": "limited",
-          "seasonYear": 2026,
-          "slug": "kevin-van-den-kerkhof-2026-limited-640"
+          "seasonYear": 2022,
+          "slug": "josh-eccles-2022-limited-183"
         }
       ]
     },

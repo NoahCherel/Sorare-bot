@@ -2,28 +2,33 @@
   "anyCardWasUpdated": {
     "card": {
       "anyPlayer": {
-        "displayName": "César Azpilicueta",
-        "slug": "cesar-azpilicueta-tanco"
+        "displayName": "Lee Sang-Heon",
+        "slug": "sang-heon-lee-1998-02-26"
       },
       "inSeasonEligible": false,
       "liveSingleSaleOffer": {
-        "id": "SingleSaleOffer:fcd72ba8-e4ae-4f1f-aaeb-b6a3823c31a9",
+        "id": "SingleSaleOffer:7885a338-1345-478f-b7a1-595c975f9d6d",
         "receiverSide": {
           "amounts": {
-            "eurCents": 48
+            "eurCents": 60,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
           }
         },
         "senderSide": {
           "anyCards": [
             {
-              "slug": "cesar-azpilicueta-tanco-2025-limited-23"
+              "slug": "sang-heon-lee-1998-02-26-2024-rare-38"
             }
           ]
         }
       },
-      "rarityTyped": "limited",
-      "seasonYear": 2025,
-      "slug": "cesar-azpilicueta-tanco-2025-limited-23"
+      "rarityTyped": "rare",
+      "seasonYear": 2024,
+      "slug": "sang-heon-lee-1998-02-26-2024-rare-38"
     },
     "eventType": "offer_event_opened"
   }

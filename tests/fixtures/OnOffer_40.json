@@ -1,0 +1,34 @@
+{
+  "tokenOfferWasUpdated": {
+    "id": "SingleSaleOffer:ba529e9b-6d98-4e5d-aa41-4fd7a410855b",
+    "receiverSide": {
+      "amounts": {
+        "eurCents": null,
+        "gbpCents": null,
+        "lamport": null,
+        "referenceCurrency": "USD",
+        "usdCents": 55,
+        "wei": null
+      },
+      "anyCards": []
+    },
+    "senderSide": {
+      "amounts": {
+        "eurCents": 0
+      },
+      "anyCards": [
+        {
+          "anyPlayer": {
+            "slug": "kobe-cools"
+          },
+          "inSeasonEligible": false,
+          "rarityTyped": "limited",
+          "seasonYear": 2025,
+          "slug": "kobe-cools-2025-limited-212"
+        }
+      ]
+    },
+    "status": "opened",
+    "type": "SINGLE_SALE_OFFER"
+  }
+}

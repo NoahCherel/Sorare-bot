@@ -2,14 +2,33 @@
   "anyCardWasUpdated": {
     "card": {
       "anyPlayer": {
-        "displayName": "Lucas Deaux",
-        "slug": "lucas-deaux"
+        "displayName": "Tim Coremans",
+        "slug": "tim-coremans"
       },
       "inSeasonEligible": false,
-      "liveSingleSaleOffer": null,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:e8ad671b-abe5-4671-9f52-dd3f6d18b3a6",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 47,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "tim-coremans-2022-limited-7"
+            }
+          ]
+        }
+      },
       "rarityTyped": "limited",
       "seasonYear": 2022,
-      "slug": "lucas-deaux-2022-limited-81"
+      "slug": "tim-coremans-2022-limited-7"
     },
     "eventType": "offer_event_opened"
   }

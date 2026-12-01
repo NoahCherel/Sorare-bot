@@ -1,0 +1,35 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Joško Gvardiol",
+        "slug": "josko-gvardiol"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:15053109-c2b3-4fe3-8cc4-fd97ceaec040",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 850,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "josko-gvardiol-2023-rare-22"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "rare",
+      "seasonYear": 2023,
+      "slug": "josko-gvardiol-2023-rare-22"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

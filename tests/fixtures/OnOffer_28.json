@@ -1,9 +1,14 @@
 {
   "tokenOfferWasUpdated": {
-    "id": "SingleSaleOffer:9ddf1622-a783-4a7a-a89f-a181cc214f59",
+    "id": "SingleSaleOffer:9b23f7b9-178a-4ac4-ba58-386a6290af9f",
     "receiverSide": {
       "amounts": {
-        "eurCents": null
+        "eurCents": 73,
+        "gbpCents": null,
+        "lamport": null,
+        "referenceCurrency": "EUR",
+        "usdCents": null,
+        "wei": null
       },
       "anyCards": []
     },
@@ -14,16 +19,16 @@
       "anyCards": [
         {
           "anyPlayer": {
-            "slug": "david-schnegg"
+            "slug": "ifeanyi-ndukwe"
           },
           "inSeasonEligible": false,
           "rarityTyped": "limited",
-          "seasonYear": 2022,
-          "slug": "david-schnegg-2022-limited-37"
+          "seasonYear": 2025,
+          "slug": "ifeanyi-ndukwe-2025-limited-200"
         }
       ]
     },
-    "status": "cancelled",
+    "status": "opened",
     "type": "SINGLE_SALE_OFFER"
   }
 }

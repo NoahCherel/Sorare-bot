@@ -1,0 +1,35 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Nathan Tella",
+        "slug": "nathan-tella"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:5984c84d-6d43-4580-90a6-cf01ad795095",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 92,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "nathan-tella-2024-rare-78"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "rare",
+      "seasonYear": 2024,
+      "slug": "nathan-tella-2024-rare-78"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

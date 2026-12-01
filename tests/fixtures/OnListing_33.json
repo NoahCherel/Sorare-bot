@@ -1,0 +1,35 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Jonas Krumrey",
+        "slug": "jonas-krumrey"
+      },
+      "inSeasonEligible": true,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:356d1e18-42cd-45a3-96a5-6164f7b26bca",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": null,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "WEI",
+            "usdCents": null,
+            "wei": "1200000000000000"
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "jonas-krumrey-2026-limited-351"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "limited",
+      "seasonYear": 2026,
+      "slug": "jonas-krumrey-2026-limited-351"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

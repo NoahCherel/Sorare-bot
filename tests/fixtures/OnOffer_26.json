@@ -1,9 +1,14 @@
 {
   "tokenOfferWasUpdated": {
-    "id": "SingleSaleOffer:0e96d485-cd0a-4ba8-a693-3d4a5d35b72b",
+    "id": "SingleSaleOffer:7885a338-1345-478f-b7a1-595c975f9d6d",
     "receiverSide": {
       "amounts": {
-        "eurCents": 539
+        "eurCents": 60,
+        "gbpCents": null,
+        "lamport": null,
+        "referenceCurrency": "EUR",
+        "usdCents": null,
+        "wei": null
       },
       "anyCards": []
     },
@@ -14,16 +19,16 @@
       "anyCards": [
         {
           "anyPlayer": {
-            "slug": "tarik-muharemovic"
+            "slug": "sang-heon-lee-1998-02-26"
           },
-          "inSeasonEligible": true,
-          "rarityTyped": "limited",
-          "seasonYear": 2026,
-          "slug": "tarik-muharemovic-2026-limited-157"
+          "inSeasonEligible": false,
+          "rarityTyped": "rare",
+          "seasonYear": 2024,
+          "slug": "sang-heon-lee-1998-02-26-2024-rare-38"
         }
       ]
     },
-    "status": "settlable",
+    "status": "opened",
     "type": "SINGLE_SALE_OFFER"
   }
 }

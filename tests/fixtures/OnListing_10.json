@@ -2,14 +2,33 @@
   "anyCardWasUpdated": {
     "card": {
       "anyPlayer": {
-        "displayName": "Lucas Lima",
-        "slug": "lucas-rafael-araujo-lima"
+        "displayName": "Pierre Kalulu",
+        "slug": "pierre-kalulu-kyatengwa"
       },
       "inSeasonEligible": false,
-      "liveSingleSaleOffer": null,
-      "rarityTyped": "limited",
-      "seasonYear": 2022,
-      "slug": "lucas-rafael-araujo-lima-2022-limited-126"
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:92929c8b-539f-4592-9a3c-60b497cfa109",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 700,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "pierre-kalulu-kyatengwa-2023-rare-45"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "rare",
+      "seasonYear": 2023,
+      "slug": "pierre-kalulu-kyatengwa-2023-rare-45"
     },
     "eventType": "offer_event_opened"
   }

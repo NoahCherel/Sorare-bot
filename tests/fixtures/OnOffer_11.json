@@ -1,9 +1,14 @@
 {
   "tokenOfferWasUpdated": {
-    "id": "SingleSaleOffer:e7e55559-96c2-4918-9590-2a18de01abef",
+    "id": "SingleSaleOffer:b9204a11-2be0-4665-9885-119832c0f6c6",
     "receiverSide": {
       "amounts": {
-        "eurCents": 280
+        "eurCents": 46,
+        "gbpCents": null,
+        "lamport": null,
+        "referenceCurrency": "EUR",
+        "usdCents": null,
+        "wei": null
       },
       "anyCards": []
     },
@@ -14,12 +19,12 @@
       "anyCards": [
         {
           "anyPlayer": {
-            "slug": "michael-john-kamson-kamara"
+            "slug": "mattias-svanberg"
           },
-          "inSeasonEligible": true,
+          "inSeasonEligible": false,
           "rarityTyped": "limited",
-          "seasonYear": 2026,
-          "slug": "michael-john-kamson-kamara-2026-limited-37"
+          "seasonYear": 2023,
+          "slug": "mattias-svanberg-2023-limited-107"
         }
       ]
     },

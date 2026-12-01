@@ -2,28 +2,33 @@
   "anyCardWasUpdated": {
     "card": {
       "anyPlayer": {
-        "displayName": "Edin Višća",
-        "slug": "edin-visca"
+        "displayName": "Asier Osambela",
+        "slug": "asier-osambela-larraya"
       },
-      "inSeasonEligible": false,
+      "inSeasonEligible": true,
       "liveSingleSaleOffer": {
-        "id": "SingleSaleOffer:c78730db-4c20-4ded-a235-238329b93411",
+        "id": "SingleSaleOffer:49e589b2-f8c0-4ba9-b349-5ae954898264",
         "receiverSide": {
           "amounts": {
-            "eurCents": 126
+            "eurCents": 45,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
           }
         },
         "senderSide": {
           "anyCards": [
             {
-              "slug": "edin-visca-2025-limited-150"
+              "slug": "asier-osambela-larraya-2026-limited-220"
             }
           ]
         }
       },
       "rarityTyped": "limited",
-      "seasonYear": 2025,
-      "slug": "edin-visca-2025-limited-150"
+      "seasonYear": 2026,
+      "slug": "asier-osambela-larraya-2026-limited-220"
     },
     "eventType": "offer_event_opened"
   }

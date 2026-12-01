@@ -1,9 +1,14 @@
 {
   "tokenOfferWasUpdated": {
-    "id": "SingleSaleOffer:41f9ecab-e071-4eef-a806-7805611fcb00",
+    "id": "SingleSaleOffer:f1e6e1c6-81e6-4220-9415-257b8129e7fb",
     "receiverSide": {
       "amounts": {
-        "eurCents": 142
+        "eurCents": 221,
+        "gbpCents": null,
+        "lamport": null,
+        "referenceCurrency": "EUR",
+        "usdCents": null,
+        "wei": null
       },
       "anyCards": []
     },
@@ -14,12 +19,12 @@
       "anyCards": [
         {
           "anyPlayer": {
-            "slug": "daniel-rodriguez-sanchez-2000-01-14"
+            "slug": "jonathan-gradit"
           },
           "inSeasonEligible": true,
-          "rarityTyped": "limited",
+          "rarityTyped": "rare",
           "seasonYear": 2026,
-          "slug": "daniel-rodriguez-sanchez-2000-01-14-2026-limited-13"
+          "slug": "jonathan-gradit-2026-rare-7"
         }
       ]
     },

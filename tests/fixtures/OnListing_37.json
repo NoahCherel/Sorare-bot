@@ -1,0 +1,35 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Davy Roef",
+        "slug": "davy-roef"
+      },
+      "inSeasonEligible": true,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:e8a87644-74be-45b2-b89f-b32fa8f74e21",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 450,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "davy-roef-2026-limited-561"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "limited",
+      "seasonYear": 2026,
+      "slug": "davy-roef-2026-limited-561"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

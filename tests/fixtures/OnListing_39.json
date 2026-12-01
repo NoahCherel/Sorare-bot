@@ -1,0 +1,35 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Vitaly Janelt",
+        "slug": "vitaly-janelt"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:46abeb3b-0838-425b-a16d-ef654969a1b8",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 50,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "vitaly-janelt-2024-limited-812"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "limited",
+      "seasonYear": 2024,
+      "slug": "vitaly-janelt-2024-limited-812"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

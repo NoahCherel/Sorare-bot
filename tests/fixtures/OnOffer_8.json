@@ -1,9 +1,14 @@
 {
   "tokenOfferWasUpdated": {
-    "id": "SingleSaleOffer:fe1a5fa8-474f-4f0c-ac5f-0ba51fdf0709",
+    "id": "SingleSaleOffer:95d2ee46-96ab-42f7-b285-7d06bd3ce473",
     "receiverSide": {
       "amounts": {
-        "eurCents": 1023
+        "eurCents": 47,
+        "gbpCents": null,
+        "lamport": null,
+        "referenceCurrency": "EUR",
+        "usdCents": null,
+        "wei": null
       },
       "anyCards": []
     },
@@ -14,16 +19,16 @@
       "anyCards": [
         {
           "anyPlayer": {
-            "slug": "alisson-ramses-becker"
+            "slug": "fabian-nurnberger"
           },
           "inSeasonEligible": false,
           "rarityTyped": "limited",
-          "seasonYear": 2023,
-          "slug": "alisson-ramses-becker-2023-limited-64"
+          "seasonYear": 2022,
+          "slug": "fabian-nurnberger-2022-limited-162"
         }
       ]
     },
-    "status": "accepted",
+    "status": "cancelled",
     "type": "SINGLE_SALE_OFFER"
   }
 }

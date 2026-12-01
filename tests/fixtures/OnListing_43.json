@@ -1,0 +1,35 @@
+{
+  "anyCardWasUpdated": {
+    "card": {
+      "anyPlayer": {
+        "displayName": "Filip Bilbija",
+        "slug": "filip-bilbija"
+      },
+      "inSeasonEligible": false,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:a6c11f1b-6f12-48ee-abf5-44ce7bc2ec47",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 48,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "filip-bilbija-2024-limited-312"
+            }
+          ]
+        }
+      },
+      "rarityTyped": "limited",
+      "seasonYear": 2024,
+      "slug": "filip-bilbija-2024-limited-312"
+    },
+    "eventType": "offer_event_opened"
+  }
+}

@@ -2,14 +2,33 @@
   "anyCardWasUpdated": {
     "card": {
       "anyPlayer": {
-        "displayName": "Manolis Saliakas",
-        "slug": "manolis-saliakas"
+        "displayName": "Soufian El-Faouzi",
+        "slug": "soufian-el-faouzi"
       },
       "inSeasonEligible": false,
-      "liveSingleSaleOffer": null,
+      "liveSingleSaleOffer": {
+        "id": "SingleSaleOffer:c0cef9c3-f1c9-49df-94af-c8ed4e62eaab",
+        "receiverSide": {
+          "amounts": {
+            "eurCents": 120,
+            "gbpCents": null,
+            "lamport": null,
+            "referenceCurrency": "EUR",
+            "usdCents": null,
+            "wei": null
+          }
+        },
+        "senderSide": {
+          "anyCards": [
+            {
+              "slug": "soufian-el-faouzi-2025-limited-523"
+            }
+          ]
+        }
+      },
       "rarityTyped": "limited",
-      "seasonYear": 2023,
-      "slug": "manolis-saliakas-2023-limited-205"
+      "seasonYear": 2025,
+      "slug": "soufian-el-faouzi-2025-limited-523"
     },
     "eventType": "offer_event_opened"
   }

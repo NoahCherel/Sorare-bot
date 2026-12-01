@@ -1,0 +1,34 @@
+{
+  "tokenOfferWasUpdated": {
+    "id": "SingleSaleOffer:bc79764e-c577-4dd5-8cac-5aa430bb15ca",
+    "receiverSide": {
+      "amounts": {
+        "eurCents": null,
+        "gbpCents": 1100,
+        "lamport": null,
+        "referenceCurrency": "GBP",
+        "usdCents": null,
+        "wei": null
+      },
+      "anyCards": []
+    },
+    "senderSide": {
+      "amounts": {
+        "eurCents": 0
+      },
+      "anyCards": [
+        {
+          "anyPlayer": {
+            "slug": "dorde-petrovic-1999-10-08"
+          },
+          "inSeasonEligible": true,
+          "rarityTyped": "limited",
+          "seasonYear": 2026,
+          "slug": "dorde-petrovic-1999-10-08-2026-limited-413"
+        }
+      ]
+    },
+    "status": "cancelled",
+    "type": "SINGLE_SALE_OFFER"
+  }
+}
