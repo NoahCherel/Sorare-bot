@@ -1,6 +1,15 @@
 import asyncio
 
-from sorare_bot.bot import Settings, evaluate, load_dotenv, load_settings, print_report
+import pytest
+
+from sorare_bot.bot import (
+    FreshQueue,
+    Settings,
+    evaluate,
+    load_dotenv,
+    load_settings,
+    print_report,
+)
 from sorare_bot.parse import Listing
 from sorare_bot.store import connect, save_alert, save_listing, save_sale
 from sorare_bot.parse import Sale
@@ -153,3 +162,72 @@ def test_print_report_outputs_tables(capsys):
     assert "2026-12-01" in out
     assert "limited" in out
     assert "1.50" in out or "1,50" in out
+
+
+def test_fresh_queue_newest_first():
+    async def scenario():
+        now = [0.0]
+        q = FreshQueue(clock=lambda: now[0])
+        a = _listing(offer_id="SingleSaleOffer:a")
+        b = _listing(offer_id="SingleSaleOffer:b")
+        c = _listing(offer_id="SingleSaleOffer:c")
+        q.put(a)
+        q.put(b)
+        q.put(c)
+        assert await q.get() is c
+        assert await q.get() is b
+        assert await q.get() is a
+
+    asyncio.run(scenario())
+
+
+def test_fresh_queue_drops_stale():
+    async def scenario():
+        now = [0.0]
+        q = FreshQueue(max_age=120, clock=lambda: now[0])
+        a = _listing(offer_id="SingleSaleOffer:a")
+        b = _listing(offer_id="SingleSaleOffer:b")
+        q.put(a)
+        now[0] = 100.0
+        q.put(b)
+        now[0] = 200.0
+
+        assert await q.get() is b
+        assert q.skipped == 0
+
+        with pytest.raises(TimeoutError):
+            await asyncio.wait_for(q.get(), 0.05)
+        assert q.skipped == 1
+
+    asyncio.run(scenario())
+
+
+def test_fresh_queue_bounded():
+    async def scenario():
+        now = [0.0]
+        q = FreshQueue(maxlen=2, clock=lambda: now[0])
+        a = _listing(offer_id="SingleSaleOffer:a")
+        b = _listing(offer_id="SingleSaleOffer:b")
+        c = _listing(offer_id="SingleSaleOffer:c")
+        q.put(a)
+        q.put(b)
+        q.put(c)
+        assert q.skipped == 1
+        assert await q.get() is c
+        assert await q.get() is b
+
+    asyncio.run(scenario())
+
+
+def test_fresh_queue_get_waits_for_put():
+    async def scenario():
+        now = [0.0]
+        q = FreshQueue(clock=lambda: now[0])
+        a = _listing(offer_id="SingleSaleOffer:a")
+        getter = asyncio.create_task(q.get())
+        await asyncio.sleep(0.01)
+        assert not getter.done()
+        q.put(a)
+        assert await asyncio.wait_for(getter, 1.0) is a
+
+    asyncio.run(scenario())

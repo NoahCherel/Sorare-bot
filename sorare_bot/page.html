@@ -84,7 +84,8 @@
     .dot.connected {
       background: var(--ok);
     }
-    .today-stats {
+    .today-stats,
+    .skipped-stats {
       width: 100%;
       font-size: 0.92rem;
       color: var(--muted);
@@ -220,6 +221,7 @@
       </div>
       <button id="notif-btn" type="button">Activer les notifications</button>
       <div id="today-stats" class="today-stats">Aujourd'hui : 0 annonces · 0 ventes</div>
+      <div id="skipped-stats" class="skipped-stats" hidden></div>
     </header>
 
     <section>
@@ -407,6 +409,16 @@
       }
       document.getElementById("today-stats").textContent =
         `Aujourd'hui : ${todayListings} annonces · ${todaySales} ventes`;
+
+      const skippedEl = document.getElementById("skipped-stats");
+      const skipped = Number(status.skipped) || 0;
+      if (skipped > 0) {
+        skippedEl.textContent = `${skipped} annonces non évaluées (attente > 2 min)`;
+        skippedEl.hidden = false;
+      } else {
+        skippedEl.textContent = "";
+        skippedEl.hidden = true;
+      }
 
       const tbody = document.getElementById("daily-body");
       tbody.replaceChildren();

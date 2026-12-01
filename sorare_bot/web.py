@@ -72,6 +72,7 @@ def make_server(db_path: str, state: dict[str, Any], port: int = PORT) -> Thread
                         "alerts": alerts,
                         "last_event_at": last_event_at,
                         "connected": _is_connected(last_event_at),
+                        "skipped": state.get("skipped", 0),
                     }
                 )
                 return

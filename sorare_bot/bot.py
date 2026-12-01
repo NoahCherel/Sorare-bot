@@ -8,6 +8,7 @@ import os
 import sqlite3
 import time
 import webbrowser
+from collections import deque
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -21,9 +22,50 @@ from sorare_bot.parse import EthRates, Listing
 CACHE_TTL_SECONDS = 6 * 3600
 RATES_REFRESH_SECONDS = 3600
 RATES_RETRY_SECONDS = 60
+MAX_LISTING_AGE_SECONDS = 120
+MAX_QUEUE = 1000
+SKIP_LOG_INTERVAL_SECONDS = 60.0
 _CARD_URL_PREFIX = "https://sorare.com/football/cards/"
 
 logger = logging.getLogger(__name__)
+
+
+class FreshQueue:
+    """Annonces à évaluer : la plus récente d'abord ; trop anciennes ou en surplus, jetées."""
+
+    def __init__(
+        self,
+        max_age: float = MAX_LISTING_AGE_SECONDS,
+        maxlen: int = MAX_QUEUE,
+        clock: Callable[[], float] = time.monotonic,
+    ) -> None:
+        self._max_age = max_age
+        self._clock = clock
+        self._items: deque[tuple[float, Listing]] = deque(maxlen=maxlen)
+        self._has_item = asyncio.Event()
+        self.skipped: int = 0
+
+    def put(self, listing: Listing) -> None:
+        """Ajoute une annonce ; si la file est pleine, la plus ancienne est jetée."""
+        if self._items.maxlen is not None and len(self._items) >= self._items.maxlen:
+            self.skipped += 1
+        self._items.append((self._clock(), listing))
+        if self._items:
+            self._has_item.set()
+
+    async def get(self) -> Listing:
+        """Attend une annonce ; renvoie la plus récente encore fraîche et jette les trop vieilles."""
+        while True:
+            while not self._items:
+                self._has_item.clear()
+                if self._items:
+                    break
+                await self._has_item.wait()
+            ts, listing = self._items.pop()
+            if self._clock() - ts > self._max_age:
+                self.skipped += 1
+                continue
+            return listing
 
 
 @dataclass(frozen=True)
@@ -111,7 +153,7 @@ def evaluate(
 async def run(settings: Settings) -> None:
     """Lance le serveur local, la boucle de taux, le flux websocket et le worker d'évaluation."""
     conn = store.connect(settings.db_path)
-    state: dict[str, Any] = {"eth_rates": None, "last_event_at": None}
+    state: dict[str, Any] = {"eth_rates": None, "last_event_at": None, "skipped": 0}
 
     try:
         server = web.make_server(settings.db_path, state)
@@ -128,7 +170,7 @@ async def run(settings: Settings) -> None:
     except Exception as exc:
         logger.warning("Impossible d'ouvrir le navigateur automatiquement (%s)", exc)
 
-    queue: asyncio.Queue[Listing] = asyncio.Queue()
+    queue = FreshQueue()
 
     async def refresh_rates() -> None:
         while True:
@@ -148,8 +190,22 @@ async def run(settings: Settings) -> None:
 
     async def eval_worker() -> None:
         cache: dict[tuple[str, str, int, bool], tuple[float, list[int]]] = {}
+        last_logged_skipped = 0
+        last_skip_log: float | None = None
         while True:
             listing = await queue.get()
+            skipped = queue.skipped
+            state["skipped"] = skipped
+            now = time.monotonic()
+            if skipped > last_logged_skipped and (
+                last_skip_log is None or now - last_skip_log >= SKIP_LOG_INTERVAL_SECONDS
+            ):
+                logger.info(
+                    "%d annonces ignorées depuis le démarrage (évaluées trop tard). Une clé API (SORARE_API_KEY) augmente la capacité.",
+                    skipped,
+                )
+                last_logged_skipped = skipped
+                last_skip_log = now
             try:
                 await asyncio.to_thread(
                     evaluate,
@@ -163,8 +219,6 @@ async def run(settings: Settings) -> None:
                 raise
             except Exception:
                 logger.exception("Erreur lors de l'évaluation de %s", listing.card_slug)
-            finally:
-                queue.task_done()
 
     rates_task = asyncio.create_task(refresh_rates())
     worker_task = asyncio.create_task(eval_worker())
@@ -188,7 +242,7 @@ async def run(settings: Settings) -> None:
                             listing.price_eur_cents / 100,
                             listing.card_slug,
                         )
-                    await queue.put(listing)
+                    queue.put(listing)
             elif name == "OnOffer":
                 sale = parse.parse_sale(data, rates)
                 if sale is not None:

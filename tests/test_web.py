@@ -88,14 +88,17 @@ def test_api_status(tmp_path):
         with urllib.request.urlopen(f"{_base_url(server)}/api/status") as resp:
             assert resp.status == 200
             data = json.loads(resp.read().decode("utf-8"))
-            assert set(data.keys()) >= {"daily", "alerts", "last_event_at", "connected"}
+            assert set(data.keys()) >= {"daily", "alerts", "last_event_at", "connected", "skipped"}
             assert data["last_event_at"] == now_iso
             assert data["connected"] is True
+            assert data["skipped"] == 0
 
         state.clear()
+        state["skipped"] = 7
         with urllib.request.urlopen(f"{_base_url(server)}/api/status") as resp:
             data = json.loads(resp.read().decode("utf-8"))
             assert data["connected"] is False
+            assert data["skipped"] == 7
 
         state["last_event_at"] = (datetime.now(UTC) - timedelta(seconds=301)).isoformat()
         with urllib.request.urlopen(f"{_base_url(server)}/api/status") as resp:
