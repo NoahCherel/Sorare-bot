@@ -1,0 +1,147 @@
+"""Client GraphQL HTTP pour Sorare (espacement des appels, gestion du 429, prix récents)."""
+
+from __future__ import annotations
+
+import json
+import time
+import urllib.error
+import urllib.request
+from datetime import UTC, datetime, timedelta
+from typing import Any
+
+from . import parse, pricing, queries
+from .parse import EthRates
+
+API_URL = "https://api.sorare.com/graphql"
+_MAX_RETRIES = 3
+_DEFAULT_RETRY_AFTER = 5
+
+_last_call: float = 0.0  # time.monotonic() du dernier appel HTTP
+
+
+class ApiError(Exception):
+    """Erreur retournée par l'API GraphQL Sorare ou lors d'un appel HTTP."""
+
+
+def _parse_retry_after(exc: urllib.error.HTTPError) -> int:
+    raw = exc.headers.get("Retry-After") if exc.headers else None
+    if raw is None:
+        return _DEFAULT_RETRY_AFTER
+    try:
+        return max(0, int(raw))
+    except ValueError:
+        return _DEFAULT_RETRY_AFTER
+
+
+def graphql(
+    query: str,
+    variables: dict[str, Any],
+    api_key: str | None = None,
+) -> dict[str, Any]:
+    """Exécute une requête GraphQL POST vers Sorare en respectant l'espacement et les 429."""
+    global _last_call
+
+    min_interval = 0.3 if api_key else 3.0
+    wait = min_interval - (time.monotonic() - _last_call)
+    if wait > 0:
+        time.sleep(wait)
+    _last_call = time.monotonic()
+
+    payload = json.dumps({"query": query, "variables": variables}).encode("utf-8")
+    headers = {
+        "Content-Type": "application/json",
+        "User-Agent": "sorare-bot",
+    }
+    if api_key:
+        headers["APIKEY"] = api_key
+
+    req = urllib.request.Request(API_URL, data=payload, headers=headers, method="POST")
+
+    raw_body: bytes | None = None
+    for attempt in range(_MAX_RETRIES + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                raw_body = resp.read()
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code == 429 and attempt < _MAX_RETRIES:
+                time.sleep(_parse_retry_after(exc))
+                _last_call = time.monotonic()
+                continue
+            raise ApiError(f"Erreur HTTP {exc.code}: {exc.reason}") from exc
+        except urllib.error.URLError as exc:
+            raise ApiError(f"Erreur réseau: {exc.reason}") from exc
+
+    assert raw_body is not None
+    try:
+        body = json.loads(raw_body.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ApiError("Réponse JSON invalide de l'API Sorare") from exc
+
+    if not isinstance(body, dict):
+        raise ApiError("Réponse GraphQL inattendue")
+    if body.get("errors"):
+        raise ApiError(str(body["errors"]))
+
+    data = body.get("data")
+    if not isinstance(data, dict):
+        raise ApiError("Réponse GraphQL sans champ data")
+    return data
+
+
+def eth_rates(api_key: str | None = None) -> EthRates:
+    """Récupère les taux de conversion d'1 ETH en centimes et lamports."""
+    data = graphql(queries.EXCHANGE_RATE, {}, api_key=api_key)
+    try:
+        raw = data["config"]["exchangeRate"]["ethRates"]
+        return {
+            key: int(raw[key])
+            for key in ("eurCents", "usdCents", "gbpCents", "lamport")
+        }
+    except (KeyError, TypeError, ValueError) as exc:
+        raise ApiError("Taux de change absents ou invalides dans la réponse") from exc
+
+
+def recent_prices(
+    player_slug: str,
+    rarity: str,
+    season_year: int,
+    in_season: bool,
+    eth_rates: EthRates | None,
+    api_key: str | None = None,
+) -> list[int]:
+    """Récupère jusqu'à MAX_SALES ventes récentes converties en centimes d'euro."""
+    since = (datetime.now(UTC) - timedelta(days=pricing.LOOKBACK_DAYS)).isoformat()
+    variables = {
+        "playerSlug": player_slug,
+        "rarity": rarity,
+        "season": season_year,
+        "eligibility": "IN_SEASON" if in_season else "CLASSIC",
+        "from": since,
+    }
+    data = graphql(queries.RECENT_PRICES, variables, api_key=api_key)
+
+    tokens = data.get("tokens")
+    raw_prices = tokens.get("tokenPrices") if isinstance(tokens, dict) else None
+    if not isinstance(raw_prices, list):
+        return []
+
+    dated_prices: list[tuple[datetime, int]] = []
+    for entry in raw_prices:
+        if not isinstance(entry, dict):
+            continue
+        date_str = entry.get("date")
+        if not isinstance(date_str, str):
+            continue
+        try:
+            dt = datetime.fromisoformat(date_str)
+        except ValueError:
+            continue
+        price = parse.to_eur_cents(entry.get("amounts"), eth_rates)
+        if price is None:
+            continue
+        dated_prices.append((dt, price))
+
+    # shortcut: taux du jour pour des ventes jusqu'à 30 jours plus tôt, à revoir si l'ETH bouge fortement.
+    dated_prices.sort(key=lambda item: item[0], reverse=True)
+    return [price for _, price in dated_prices[: pricing.MAX_SALES]]
