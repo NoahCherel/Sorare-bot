@@ -130,6 +130,13 @@ def recent_prices(
     for entry in raw_prices:
         if not isinstance(entry, dict):
             continue
+        deal = entry.get("deal")
+        if (
+            not isinstance(deal, dict)
+            or deal.get("__typename") != "TokenOffer"
+            or deal.get("type") != "SINGLE_SALE_OFFER"
+        ):
+            continue
         date_str = entry.get("date")
         if not isinstance(date_str, str):
             continue
@@ -145,3 +152,39 @@ def recent_prices(
     # shortcut: taux du jour pour des ventes jusqu'à 30 jours plus tôt, à revoir si l'ETH bouge fortement.
     dated_prices.sort(key=lambda item: item[0], reverse=True)
     return [price for _, price in dated_prices[: pricing.MAX_SALES]]
+
+
+def floor_price(
+    player_slug: str,
+    rarity: str,
+    season_year: int,
+    exclude_offer_id: str,
+    eth_rates: EthRates | None,
+    api_key: str | None = None,
+) -> int | None:
+    """Récupère le prix plancher concurrent (en centimes d'euro), hors `exclude_offer_id`."""
+    variables = {
+        "playerSlug": player_slug,
+        "rarity": rarity,
+        "season": str(season_year),
+    }
+    data = graphql(queries.FLOOR_LISTINGS, variables, api_key=api_key)
+
+    search = data.get("searchCards")
+    hits = search.get("hits") if isinstance(search, dict) else None
+    if not isinstance(hits, list):
+        return None
+
+    for hit in hits:
+        if not isinstance(hit, dict):
+            continue
+        card = hit.get("card")
+        offer = card.get("liveSingleSaleOffer") if isinstance(card, dict) else None
+        if not isinstance(offer, dict) or offer.get("id") == exclude_offer_id:
+            continue
+        receiver = offer.get("receiverSide")
+        amounts = receiver.get("amounts") if isinstance(receiver, dict) else None
+        price = parse.to_eur_cents(amounts, eth_rates)
+        if price is not None:
+            return price
+    return None

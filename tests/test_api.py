@@ -7,7 +7,7 @@ from email.message import Message
 import pytest
 
 from sorare_bot import api
-from sorare_bot.api import ApiError, eth_rates, graphql, recent_prices
+from sorare_bot.api import ApiError, eth_rates, floor_price, graphql, recent_prices
 
 RATES = {"eurCents": 150000, "usdCents": 160000, "gbpCents": 130000, "lamport": 10_000_000_000}
 
@@ -83,6 +83,7 @@ def test_recent_prices_keeps_latest_20(monkeypatch):
         {
             "date": f"2026-11-{day:02d}T12:00:00Z",
             "amounts": {"eurCents": 100 * day, "referenceCurrency": "EUR"},
+            "deal": {"__typename": "TokenOffer", "type": "SINGLE_SALE_OFFER"},
         }
         for day in range(1, 26)
     ]
@@ -97,6 +98,7 @@ def test_recent_prices_keeps_latest_20(monkeypatch):
                 "lamport": None,
                 "referenceCurrency": "EUR",
             },
+            "deal": {"__typename": "TokenOffer", "type": "SINGLE_SALE_OFFER"},
         }
     )
     entries.append(
@@ -107,6 +109,7 @@ def test_recent_prices_keeps_latest_20(monkeypatch):
                 "wei": "10000000000000000",
                 "referenceCurrency": "WEI",
             },
+            "deal": {"__typename": "TokenOffer", "type": "SINGLE_SALE_OFFER"},
         }
     )
 
@@ -151,3 +154,101 @@ def test_eth_rates(monkeypatch):
         "gbpCents": 130648,
         "lamport": 23195796135,
     }
+
+
+def test_recent_prices_keeps_only_resales(monkeypatch):
+    entries = [
+        {
+            "date": "2026-11-20T12:00:00Z",
+            "amounts": {"eurCents": 500, "referenceCurrency": "EUR"},
+            "deal": {"__typename": "TokenPrimaryOffer"},
+        },
+        {
+            "date": "2026-11-21T12:00:00Z",
+            "amounts": {"eurCents": 600, "referenceCurrency": "EUR"},
+            "deal": {"__typename": "TokenAuction"},
+        },
+        {
+            "date": "2026-11-22T12:00:00Z",
+            "amounts": {"eurCents": 400, "referenceCurrency": "EUR"},
+            "deal": {"__typename": "TokenOffer", "type": "SINGLE_BUY_OFFER"},
+        },
+        {
+            "date": "2026-11-23T12:00:00Z",
+            "amounts": {"eurCents": 250, "referenceCurrency": "EUR"},
+            "deal": {"__typename": "TokenOffer", "type": "SINGLE_SALE_OFFER"},
+        },
+        {
+            "date": "2026-11-24T12:00:00Z",
+            "amounts": {"eurCents": 300, "referenceCurrency": "EUR"},
+            "deal": {"__typename": "TokenOffer", "type": "SINGLE_SALE_OFFER"},
+        },
+    ]
+
+    monkeypatch.setattr(api, "graphql", lambda query, variables, api_key=None: {"tokens": {"tokenPrices": entries}})
+
+    assert recent_prices("p", "limited", 2026, True, RATES) == [300, 250]
+
+
+def _floor_hit(offer_id: str | None, eur_cents: int | None) -> dict:
+    if offer_id is None:
+        return {"slug": "card-null", "card": {"liveSingleSaleOffer": None}}
+    return {
+        "slug": f"card-{offer_id}",
+        "card": {
+            "liveSingleSaleOffer": {
+                "id": offer_id,
+                "receiverSide": {
+                    "amounts": {"eurCents": eur_cents, "referenceCurrency": "EUR"},
+                },
+            }
+        },
+    }
+
+
+def test_floor_price_skips_own_offer(monkeypatch):
+    captured: dict = {}
+
+    def fake_graphql(query, variables, api_key=None):
+        captured["query"] = query
+        captured["variables"] = variables
+        captured["api_key"] = api_key
+        return {
+            "searchCards": {
+                "hits": [
+                    _floor_hit("SingleSaleOffer:mine", 200),
+                    _floor_hit("SingleSaleOffer:other1", 250),
+                    _floor_hit("SingleSaleOffer:other2", 300),
+                ]
+            }
+        }
+
+    monkeypatch.setattr(api, "graphql", fake_graphql)
+
+    price = floor_price("p", "limited", 2026, "SingleSaleOffer:mine", RATES, api_key="k")
+    assert price == 250
+    assert captured["variables"]["season"] == "2026"
+    assert captured["api_key"] == "k"
+
+
+def test_floor_price_skips_null_offer_and_none(monkeypatch):
+    monkeypatch.setattr(
+        api,
+        "graphql",
+        lambda query, variables, api_key=None: {
+            "searchCards": {
+                "hits": [
+                    _floor_hit(None, None),
+                    _floor_hit("SingleSaleOffer:next", 400),
+                ]
+            }
+        },
+    )
+    assert floor_price("p", "limited", 2026, "SingleSaleOffer:mine", RATES) == 400
+
+    monkeypatch.setattr(
+        api,
+        "graphql",
+        lambda query, variables, api_key=None: {"searchCards": {"hits": []}},
+    )
+    assert floor_price("p", "limited", 2026, "SingleSaleOffer:mine", RATES) is None

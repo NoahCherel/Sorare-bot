@@ -20,7 +20,18 @@ ON_OFFER = """subscription OnOffer {
 }"""
 
 RECENT_PRICES = """query RecentPrices($playerSlug: String!, $rarity: Rarity!, $season: Int, $eligibility: SeasonEligibility, $from: ISO8601DateTime) {
-  tokens { tokenPrices(playerSlug: $playerSlug, rarity: $rarity, season: $season, seasonEligibility: $eligibility, from: $from) { date amounts { eurCents usdCents gbpCents wei lamport referenceCurrency } } }
+  tokens { tokenPrices(playerSlug: $playerSlug, rarity: $rarity, season: $season, seasonEligibility: $eligibility, from: $from) { date amounts { eurCents usdCents gbpCents wei lamport referenceCurrency } deal { __typename ... on TokenOffer { type } } } }
+}"""
+
+FLOOR_LISTINGS = """query FloorListings($playerSlug: String!, $rarity: String!, $season: String!) {
+  searchCards(onSaleOnly: true, page: 1, pageSize: 3, sorts: [{field: "price", direction: ASC}], filters: [
+    {field: "player.slug", operator: EQUAL, values: [{stringValue: $playerSlug}]},
+    {field: "rarity", operator: EQUAL, values: [{stringValue: $rarity}]},
+    {field: "season", operator: EQUAL, values: [{stringValue: $season}]},
+    {field: "sale.type", operator: EQUAL, values: [{stringValue: "SingleSaleOffer"}]}
+  ]) {
+    hits { slug card { liveSingleSaleOffer { id receiverSide { amounts { eurCents usdCents gbpCents wei lamport referenceCurrency } } } } }
+  }
 }"""
 
 EXCHANGE_RATE = """query ExchangeRate { config { exchangeRate { ethRates { eurCents usdCents gbpCents lamport } } } }"""
