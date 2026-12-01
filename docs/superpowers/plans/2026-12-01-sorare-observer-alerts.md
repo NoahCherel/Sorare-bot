@@ -489,6 +489,110 @@ Dans `run`, `FreshQueue` remplace `asyncio.Queue`. Après chaque `get`, le worke
 
 ---
 
+### Task 7 : Ne compter que les reventes entre joueurs, et lire le prix plancher
+
+Pourquoi : Noah a constaté beaucoup trop d'alertes. Le diagnostic du 2026-12-01 montre que `tokenPrices` mélange les reventes entre joueurs (`TokenOffer` de type `SINGLE_SALE_OFFER`) avec les ventes de cartes neuves par Sorare (`TokenPrimaryOffer`, `TokenAuction`), 3 à 6 fois plus chères. Exemples : Asier Osambela Limited 2026 se revend 0,45 € en médiane, mais le bot l'estimait à 1,80 € ; Thiago Cruz Rare 2026 se revend 1,89 €, estimé à 4,86 €. De plus, une carte ne se revend jamais plus cher que l'annonce concurrente la moins chère (le « plancher »), que le bot ne regardait pas.
+
+Faits vérifiés en direct, sans clé API :
+- `tokenPrices { deal { __typename ... on TokenOffer { type } } }` donne le type de chaque vente.
+- `searchCards(onSaleOnly: true, page: 1, pageSize: 3, sorts: [{field: "price", direction: ASC}], filters: [...])` renvoie les cartes en vente, de la moins chère à la plus chère. Les filtres acceptés sont `player.slug`, `rarity`, `season` (en `stringValue`, par exemple `"2026"`) et `sale.type` (`"SingleSaleOffer"`, pour exclure les enchères). `page` commence à 1. `sale.price` n'est pas en centimes d'euro : le montant exact se lit dans `card.liveSingleSaleOffer.receiverSide.amounts`.
+
+**Files:**
+- Modify: `sorare_bot/queries.py`, `sorare_bot/api.py`, `tests/test_api.py`
+
+**Interfaces:**
+- `queries.RECENT_PRICES` demande en plus `deal { __typename ... on TokenOffer { type } }` dans chaque `tokenPrices`.
+- Nouvelle constante `queries.FLOOR_LISTINGS` (profondeur 7, la limite anonyme) :
+
+```graphql
+query FloorListings($playerSlug: String!, $rarity: String!, $season: String!) {
+  searchCards(onSaleOnly: true, page: 1, pageSize: 3, sorts: [{field: "price", direction: ASC}], filters: [
+    {field: "player.slug", operator: EQUAL, values: [{stringValue: $playerSlug}]},
+    {field: "rarity", operator: EQUAL, values: [{stringValue: $rarity}]},
+    {field: "season", operator: EQUAL, values: [{stringValue: $season}]},
+    {field: "sale.type", operator: EQUAL, values: [{stringValue: "SingleSaleOffer"}]}
+  ]) {
+    hits { slug card { liveSingleSaleOffer { id receiverSide { amounts { eurCents usdCents gbpCents wei lamport referenceCurrency } } } } }
+  }
+}
+```
+
+- `api.recent_prices(...)` garde sa signature, mais n'utilise plus que les entrées dont `deal.__typename == "TokenOffer"` et `deal.type == "SINGLE_SALE_OFFER"`.
+- Nouvelle fonction : `api.floor_price(player_slug: str, rarity: str, season_year: int, exclude_offer_id: str, eth_rates: EthRates | None, api_key: str | None = None) -> int | None`. Elle envoie `season = str(season_year)`. Elle renvoie le prix en centimes d'euro du premier résultat dont `liveSingleSaleOffer` n'est pas nul, dont l'`id` est différent de `exclude_offer_id`, et dont `to_eur_cents` donne une valeur. Sinon, `None`.
+
+- [ ] **Step 1 : Écrire les tests qui doivent échouer** (dans `tests/test_api.py`, avec `api.graphql` remplacé par `monkeypatch`) :
+  - `test_recent_prices_keeps_only_resales` : les entrées `TokenPrimaryOffer`, `TokenAuction` et `TokenOffer`/`SINGLE_BUY_OFFER` sont écartées ; seules les `TokenOffer`/`SINGLE_SALE_OFFER` restent. Adapter `test_recent_prices_keeps_latest_20` pour que ses entrées portent `deal: {"__typename": "TokenOffer", "type": "SINGLE_SALE_OFFER"}`.
+  - `test_floor_price_skips_own_offer` : les résultats sont [notre offre à 200, une autre à 250, une à 300]. `floor_price(..., exclude_offer_id=<notre id>, ...)` doit renvoyer 250. Les variables envoyées doivent contenir `"season": "2026"`.
+  - `test_floor_price_skips_null_offer_and_none` : un résultat avec `liveSingleSaleOffer: None`, puis un à 400. Le résultat doit être 400. Une liste vide doit donner `None`.
+- [ ] **Step 2 : Lancer les tests.** `.venv\Scripts\pytest tests/test_api.py -v` doit ÉCHOUER.
+- [ ] **Step 3 : Implémenter** les changements de `queries.py` et de `api.py`.
+- [ ] **Step 4 : Lancer toute la suite.** `.venv\Scripts\pytest -v` doit PASSER.
+- [ ] **Step 5 : Vérification en direct**, avec un script jetable hors du dépôt, pour `giulian-biancone:limited:2026`, `thiago-cruz-fernandez:rare:2026` et `asier-osambela-larraya:limited:2026`. Afficher le nombre de reventes, `fair_value(recent_prices(...))` et `floor_price(...)` (avec un `exclude_offer_id` bidon). Attendu : les médianes doivent être proches des prix de revente du diagnostic (~4 €, ~1,9 €, ~0,45 €), et le plancher doit être un prix plausible.
+- [ ] **Step 6 : Commit.** `git commit -m "fix: value cards from player resales only, read live floor price"`.
+
+---
+
+### Task 8 : Nouvelle règle d'alerte (marge nette réelle) et page
+
+Une alerte n'est déclenchée que si la carte peut vraiment être revendue avec un bénéfice. Le prix de revente estimé est `min(médiane des reventes, plancher des autres annonces)`, parce qu'on ne revend pas plus cher que la concurrence. La marge nette est `pricing.margin(prix, revente estimée)`, frais de 5 % déduits. L'alerte exige à la fois une marge nette d'au moins `MIN_MARGIN_EUR` (1,00 € par défaut) et d'au moins `MIN_MARGIN_PCT` du prix d'achat (15 % par défaut). Elle exige aussi au moins `MIN_SALES` (3) reventes sur 30 jours : sinon, la carte ne se revend pas assez souvent.
+
+**Files:**
+- Modify: `sorare_bot/pricing.py`, `sorare_bot/store.py`, `sorare_bot/bot.py`, `sorare_bot/page.html`, `.env.example`, `tests/test_pricing.py`, `tests/test_store.py`, `tests/test_bot.py`, `tests/test_web.py`
+
+**Interfaces:**
+- `pricing.is_deal(price: int, resale: int, min_margin_cents: int, min_margin_pct: float) -> bool` vaut `margin(price, resale) >= min_margin_cents and margin(price, resale) >= price * min_margin_pct`. Elle remplace l'ancienne `is_deal(price, fair, discount)`.
+- `Settings` : on enlève `discount` et on ajoute `min_margin_cents: int = 100` et `min_margin_pct: float = 0.15`. `load_settings` lit `MIN_MARGIN_EUR` (en euros, converti en centimes) et `MIN_MARGIN_PCT` ; `DISCOUNT` n'est plus lu. `.env.example` est mis à jour avec des commentaires en français.
+- `evaluate(listing, conn, settings, cache, eth_rates, prices_fn=api.recent_prices, floor_fn=api.floor_price, now=time.time) -> bool` :
+  1. Calculer `median = fair_value(prix des reventes)`, avec le cache de 6 h existant. Si `median` est `None`, renvoyer `False`.
+  2. Si `is_deal(price, median, …)` est faux, renvoyer `False`, sans appeler `floor_fn`. Ça économise les appels à l'API.
+  3. Appeler `floor = floor_fn(player_slug, rarity, season_year, listing.offer_id, eth_rates, api_key=…)`. Cet appel n'est pas mis en cache.
+  4. Calculer `resale = min(median, floor)` si `floor` existe, sinon `median`. Si `is_deal(price, resale, …)` est faux, renvoyer `False`.
+  5. `save_alert(conn, listing, resale, median, floor, sent_at)`. Le log indique le prix, la revente estimée, le plancher, la médiane, la marge nette et le lien.
+- `store` :
+  - `save_alert(conn, listing, resale_eur_cents: int, median_eur_cents: int, floor_eur_cents: int | None, sent_at: str) -> bool`. La table `alerts` gagne les colonnes `median_eur_cents INTEGER` et `floor_eur_cents INTEGER` (nullable), et `fair_eur_cents` contient la revente estimée.
+  - **Migration** dans `connect` avec `PRAGMA user_version` : si la version est inférieure à 1, faire `DROP TABLE IF EXISTS alerts`, recréer la table, puis passer `user_version` à 1. Les anciennes alertes étaient fausses ; `listings` et `sales` sont conservées.
+  - `recent_alerts` ajoute les clés `median_eur_cents` et `floor_eur_cents`.
+- `page.html`, pour chaque alerte :
+  - « Prix : {prix} · Revente estimée : {revente} » ;
+  - « Moins chère ailleurs : {plancher ou "aucune"} · Médiane des reventes : {médiane} » ;
+  - « Marge nette après frais : {marge} (+{pct} % du prix) ».
+  
+  La notification affiche « {prix} → revente {revente} · marge {marge} ». Garder le style existant, `textContent` et un contraste d'au moins 4,5:1.
+
+- [ ] **Step 1 : Écrire les tests qui doivent échouer** :
+  - `test_is_deal_net_margin` : `is_deal(700, 1000, 100, 0.15)` est vrai (marge 250). `is_deal(800, 1000, 200, 0.15)` est faux (marge 150 < 200). `is_deal(40, 100, 0, 0.15)` est vrai (marge 55 ≥ 6). `is_deal(90, 100, 0, 0.15)` est faux (marge 5 < 13,5).
+  - `test_evaluate_uses_floor_when_lower` : prix 300, médiane 1000, plancher 320. Pas d'alerte, puisque la marge vaut 304 - 300 = 4. `floor_fn` est appelée une fois.
+  - `test_evaluate_alerts_with_real_margin` : prix 300, médiane 1000, plancher 900. L'alerte est enregistrée avec `fair = 900`, `median = 1000` et `floor = 900`.
+  - `test_evaluate_skips_floor_call_when_median_not_a_deal` : prix 990, médiane 1000. Pas d'alerte, et `floor_fn` n'est jamais appelée.
+  - `test_evaluate_no_floor_uses_median` : prix 300, médiane 1000, `floor_fn` renvoie `None`. L'alerte est enregistrée avec `fair = 1000` et `floor = None`.
+  - `test_migration_drops_old_alerts_keeps_listings` : on crée une base fichier avec l'ancien schéma (table `alerts` sans les nouvelles colonnes, une alerte et une annonce, `user_version` à 0). Après `connect`, `alerts` est vide et accepte le nouveau `save_alert`, `listings` contient toujours l'annonce, et `user_version` vaut 1.
+  - Adapter les tests existants qui utilisent `discount` ou l'ancien `save_alert`, ainsi que `test_load_settings` : `{"MIN_MARGIN_EUR": "2.5", "MIN_MARGIN_PCT": "0.3"}` donne `min_margin_cents == 250` et `min_margin_pct == 0.3`.
+- [ ] **Step 2 : Lancer les tests.** Ils doivent ÉCHOUER.
+- [ ] **Step 3 : Implémenter.**
+- [ ] **Step 4 : Lancer toute la suite.** `.venv\Scripts\pytest -v` doit PASSER.
+- [ ] **Step 5 : Test de fumée en direct de 10 minutes**, avec `$env:DB_PATH="smoke.db"` (ne jamais toucher à `sorare.db`, qui appartient à Noah), sans clé API et avec les valeurs par défaut. Ensuite, supprimer `smoke.db*` et `Remove-Item Env:DB_PATH`. Rapporter le nombre d'annonces et d'alertes, et pour chaque alerte (au plus 10) : le prix, la médiane, le plancher, la revente estimée et la marge. Vérifier à la main, avec une requête `floor_price` relancée, qu'au moins une alerte avait un vrai plancher plus haut.
+- [ ] **Step 6 : Commit.** `git commit -m "feat: alert only on real net margin vs resales and live floor"`.
+
+---
+
+### Task 9 : README et description du dépôt
+
+**Files:**
+- Create: `README.md`
+
+Un README en français, pour Noah et pour quelqu'un qui découvre le projet :
+- ce que fait le bot et ce qu'il ne fait pas (lecture seule, pas d'achat automatique) ;
+- comment il décide qu'une carte est une affaire : reventes entre joueurs uniquement, plancher des autres annonces, marge nette après 5 % de frais, liquidité minimale ;
+- installation (Python 3.12, `venv`, `pip install -e .[dev]`) et configuration avec `.env` (`SORARE_API_KEY`, `MIN_MARGIN_EUR`, `MIN_MARGIN_PCT`, `DB_PATH`) ;
+- utilisation : `run` (page `http://localhost:8765`, notifications), `report`, `capture` ;
+- un schéma simple du fonctionnement (texte ou Mermaid) : websocket, base SQLite, évaluation, page ;
+- limites connues : capacité sans clé API, taux de change du jour, pas de prise en compte du niveau ou du numéro de série de la carte ;
+- structure des fichiers, et comment lancer les tests.
+
+Tout ce qui est écrit doit être vérifié dans le code : aucune fonctionnalité inventée. Commit : `git commit -m "docs: README"`.
+
+---
+
 ## Après le plan (hors code)
 
 - Créer la clé API sur `sorare.com/settings/developer` si ce n'est pas fait : sans elle, le bot ne peut évaluer que 20 nouveaux joueurs par minute.
