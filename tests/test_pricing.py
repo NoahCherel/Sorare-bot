@@ -7,9 +7,11 @@ def test_fair_value():
     assert fair_value([100, 200]) is None
 
 
-def test_is_deal_boundary():
-    assert is_deal(800, 1000, 0.20) is True
-    assert is_deal(801, 1000, 0.20) is False
+def test_is_deal_net_margin():
+    assert is_deal(700, 1000, 100, 0.15) is True
+    assert is_deal(800, 1000, 200, 0.15) is False
+    assert is_deal(40, 100, 0, 0.15) is True
+    assert is_deal(90, 100, 0, 0.15) is False
 
 
 def test_margin():

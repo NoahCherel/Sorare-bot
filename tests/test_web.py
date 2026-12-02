@@ -59,7 +59,7 @@ def test_api_alerts(tmp_path):
             price_eur_cents=700,
         )
         save_listing(conn, listing, "2026-12-01T10:00:00+00:00")
-        save_alert(conn, listing, 1000, "2026-12-01T10:00:05+00:00")
+        save_alert(conn, listing, 900, 1000, 900, "2026-12-01T10:00:05+00:00")
     finally:
         conn.close()
 
@@ -73,6 +73,9 @@ def test_api_alerts(tmp_path):
             assert len(data) == 1
             assert data[0]["player_name"] == "Kylian Mbappé"
             assert data[0]["card_url"] == "https://sorare.com/football/cards/kylian-mbappe-2024-limited-1"
+            assert data[0]["fair_eur_cents"] == 900
+            assert data[0]["median_eur_cents"] == 1000
+            assert data[0]["floor_eur_cents"] == 900
     finally:
         _stop_server(server, thread)
 

@@ -25,7 +25,6 @@ RATES_RETRY_SECONDS = 60
 MAX_LISTING_AGE_SECONDS = 120
 MAX_QUEUE = 1000
 SKIP_LOG_INTERVAL_SECONDS = 60.0
-_CARD_URL_PREFIX = "https://sorare.com/football/cards/"
 
 logger = logging.getLogger(__name__)
 
@@ -74,7 +73,8 @@ class Settings:
 
     db_path: str = "sorare.db"
     api_key: str | None = None
-    discount: float = 0.20
+    min_margin_cents: int = 100
+    min_margin_pct: float = 0.15
 
 
 def load_dotenv(path: str = ".env") -> None:
@@ -99,9 +99,16 @@ def load_settings(env: Mapping[str, str]) -> Settings:
     """Construit Settings depuis un dictionnaire de variables d'environnement."""
     db_path = env.get("DB_PATH") or "sorare.db"
     api_key = env.get("SORARE_API_KEY") or None
-    raw_discount = env.get("DISCOUNT")
-    discount = float(raw_discount) if raw_discount else 0.20
-    return Settings(db_path=db_path, api_key=api_key, discount=discount)
+    raw_eur = env.get("MIN_MARGIN_EUR")
+    min_margin_cents = round(float(raw_eur) * 100) if raw_eur else 100
+    raw_pct = env.get("MIN_MARGIN_PCT")
+    min_margin_pct = float(raw_pct) if raw_pct else 0.15
+    return Settings(
+        db_path=db_path,
+        api_key=api_key,
+        min_margin_cents=min_margin_cents,
+        min_margin_pct=min_margin_pct,
+    )
 
 
 def evaluate(
@@ -111,9 +118,10 @@ def evaluate(
     cache: dict[tuple[str, str, int, bool], tuple[float, list[int]]],
     eth_rates: EthRates | None,
     prices_fn: Callable[..., list[int]] = api.recent_prices,
+    floor_fn: Callable[..., int | None] = api.floor_price,
     now: Callable[[], float] = time.time,
 ) -> bool:
-    """Évalue une annonce avec cache 6 h et enregistre une alerte si c'est une bonne affaire."""
+    """Évalue une annonce selon la médiane des reventes et le plancher en direct, et alerte si la marge nette suffit."""
     key = (listing.player_slug, listing.rarity, listing.season_year, listing.in_season)
     current = now()
     cached = cache.get(key)
@@ -130,20 +138,47 @@ def evaluate(
         )
         cache[key] = (current, prices)
 
-    fair = pricing.fair_value(prices)
-    if fair is None:
+    median = pricing.fair_value(prices)
+    if median is None:
         return False
-    if not pricing.is_deal(listing.price_eur_cents, fair, settings.discount):
+    if not pricing.is_deal(
+        listing.price_eur_cents,
+        median,
+        settings.min_margin_cents,
+        settings.min_margin_pct,
+    ):
+        return False
+
+    floor = floor_fn(
+        listing.player_slug,
+        listing.rarity,
+        listing.season_year,
+        listing.offer_id,
+        eth_rates,
+        api_key=settings.api_key,
+    )
+    resale = min(median, floor) if floor is not None else median
+    if not pricing.is_deal(
+        listing.price_eur_cents,
+        resale,
+        settings.min_margin_cents,
+        settings.min_margin_pct,
+    ):
         return False
 
     sent_at = datetime.now(UTC).isoformat()
-    if store.save_alert(conn, listing, fair, sent_at):
+    if store.save_alert(conn, listing, resale, median, floor, sent_at):
+        net_margin = pricing.margin(listing.price_eur_cents, resale)
+        floor_str = f"{floor / 100:.2f} €" if floor is not None else "aucun"
         logger.info(
-            "Alerte : %s — %.2f € (valeur estimée %.2f €) %s%s",
+            "Alerte : %s — %.2f € | revente estimée %.2f € (plancher %s, médiane %.2f €) | marge nette %.2f € | %s%s",
             listing.player_name,
             listing.price_eur_cents / 100,
-            fair / 100,
-            _CARD_URL_PREFIX,
+            resale / 100,
+            floor_str,
+            median / 100,
+            net_margin / 100,
+            store.CARD_URL_PREFIX,
             listing.card_slug,
         )
         return True
@@ -232,16 +267,6 @@ async def run(settings: Settings) -> None:
             if name == "OnListing":
                 listing = parse.parse_listing(data, rates)
                 if listing is not None and store.save_listing(conn, listing, now_iso):
-                    offer = ((data.get("anyCardWasUpdated") or {}).get("card") or {}).get("liveSingleSaleOffer") or {}
-                    amounts = (offer.get("receiverSide") or {}).get("amounts") or {}
-                    currency = amounts.get("referenceCurrency")
-                    if currency and currency != "EUR":
-                        logger.info(
-                            "Annonce hors EUR enregistrée (%s -> %.2f €) : %s",
-                            currency,
-                            listing.price_eur_cents / 100,
-                            listing.card_slug,
-                        )
                     queue.put(listing)
             elif name == "OnOffer":
                 sale = parse.parse_sale(data, rates)

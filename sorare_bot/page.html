@@ -262,9 +262,9 @@
       return rarity.charAt(0).toUpperCase() + rarity.slice(1);
     }
 
-    function discountPct(price, fair) {
-      if (!fair || fair <= 0) return 0;
-      return Math.round((1 - price / fair) * 100);
+    function marginPct(margin, price) {
+      if (!price || price <= 0) return 0;
+      return Math.round((margin / price) * 100);
     }
 
     function formatTime(iso) {
@@ -305,9 +305,8 @@
 
     function notifyNewAlert(a) {
       if (!("Notification" in window) || Notification.permission !== "granted") return;
-      const pct = discountPct(a.price_eur_cents, a.fair_eur_cents);
       const title = `${a.player_name} · ${formatRarity(a.rarity)} ${a.season_year}`;
-      const body = `${formatEur(a.price_eur_cents)} · valeur ${formatEur(a.fair_eur_cents)} (-${pct} %)`;
+      const body = `${formatEur(a.price_eur_cents)} → revente ${formatEur(a.fair_eur_cents)} · marge ${formatEur(a.margin_eur_cents)}`;
       const notif = new Notification(title, { body });
       notif.onclick = () => {
         if (typeof a.card_url === "string" && a.card_url.startsWith("https://sorare.com/")) {
@@ -353,14 +352,21 @@
 
         head.append(title, time);
 
-        const pct = discountPct(a.price_eur_cents, a.fair_eur_cents);
         const priceLine = document.createElement("div");
         priceLine.className = "card-line";
-        priceLine.textContent = `Prix : ${formatEur(a.price_eur_cents)} · Valeur estimée : ${formatEur(a.fair_eur_cents)} (-${pct} %)`;
+        priceLine.textContent = `Prix : ${formatEur(a.price_eur_cents)} · Revente estimée : ${formatEur(a.fair_eur_cents)}`;
 
+        const floorText = a.floor_eur_cents == null ? "aucune" : formatEur(a.floor_eur_cents);
+        const medianText = a.median_eur_cents == null ? "—" : formatEur(a.median_eur_cents);
+        const detailLine = document.createElement("div");
+        detailLine.className = "card-line";
+        detailLine.textContent = `Moins chère ailleurs : ${floorText} · Médiane des reventes : ${medianText}`;
+
+        const pct = marginPct(a.margin_eur_cents, a.price_eur_cents);
+        const signPct = pct >= 0 ? `+${pct}` : `${pct}`;
         const marginLine = document.createElement("div");
         marginLine.className = "card-line";
-        marginLine.textContent = `Marge théorique après frais : ${formatEur(a.margin_eur_cents)}`;
+        marginLine.textContent = `Marge nette après frais : ${formatEur(a.margin_eur_cents)} (${signPct} % du prix)`;
 
         const foot = document.createElement("div");
         foot.className = "card-foot";
@@ -382,7 +388,7 @@
           foot.appendChild(badge);
         }
 
-        card.append(head, priceLine, marginLine, foot);
+        card.append(head, priceLine, detailLine, marginLine, foot);
         container.appendChild(card);
       }
     }

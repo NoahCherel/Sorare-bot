@@ -112,14 +112,17 @@ async def stream(
                 for name in subscriptions:
                     await ws.send(subscribe_frame(name))
 
-                last_data = loop.time()
+                last_data = {name: loop.time() for name in subscriptions}
 
                 while True:
-                    remaining = idle_timeout - (loop.time() - last_data)
-                    if remaining <= 0:
-                        raise TimeoutError(f"Aucune donnée reçue depuis {idle_timeout} s")
-
-                    raw = await asyncio.wait_for(ws.recv(), timeout=remaining)
+                    if last_data:
+                        oldest = min(last_data.values())
+                        remaining = idle_timeout - (loop.time() - oldest)
+                        if remaining <= 0:
+                            raise TimeoutError(f"Aucune donnée reçue depuis {idle_timeout} s")
+                        raw = await asyncio.wait_for(ws.recv(), timeout=remaining)
+                    else:
+                        raw = await ws.recv()
                     if isinstance(raw, bytes):
                         raw = raw.decode("utf-8", errors="replace")
 
@@ -132,7 +135,8 @@ async def stream(
                     elif kind == "error":
                         logger.error("Erreur GraphQL (%s): %r", name, payload)
                     elif kind == "data" and name is not None:
-                        last_data = loop.time()
+                        if name in last_data:
+                            last_data[name] = loop.time()
                         backoff = min_backoff
                         yield (name, payload)
         except asyncio.CancelledError:

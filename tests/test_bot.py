@@ -51,8 +51,8 @@ def test_evaluate_alerts_once():
     cache: dict = {}
     settings = Settings()
 
-    assert evaluate(listing, conn, settings, cache, RATES, prices_fn=fake_prices) is True
-    assert evaluate(listing, conn, settings, cache, RATES, prices_fn=fake_prices) is False
+    assert evaluate(listing, conn, settings, cache, RATES, prices_fn=fake_prices, floor_fn=lambda *a, **kw: 900) is True
+    assert evaluate(listing, conn, settings, cache, RATES, prices_fn=fake_prices, floor_fn=lambda *a, **kw: 900) is False
     assert conn.execute("SELECT COUNT(*) FROM alerts").fetchone()[0] == 1
 
 
@@ -72,6 +72,7 @@ def test_evaluate_in_worker_thread():
             {},
             RATES,
             prices_fn=fake_prices,
+            floor_fn=lambda *a, **kw: 900,
         )
     )
     assert result is True
@@ -85,7 +86,7 @@ def test_evaluate_no_alert_when_few_sales():
         return [1000, 1000]
 
     listing = _listing(price_eur_cents=100)
-    assert evaluate(listing, conn, Settings(), {}, RATES, prices_fn=fake_prices) is False
+    assert evaluate(listing, conn, Settings(), {}, RATES, prices_fn=fake_prices, floor_fn=lambda *a, **kw: 900) is False
     assert conn.execute("SELECT COUNT(*) FROM alerts").fetchone()[0] == 0
 
 
@@ -104,28 +105,167 @@ def test_evaluate_uses_cache():
     l2 = _listing(offer_id="SingleSaleOffer:2", season_year=2024, price_eur_cents=700)
     l_other_season = _listing(offer_id="SingleSaleOffer:3", season_year=2023, price_eur_cents=700)
 
-    assert evaluate(l1, conn, settings, cache, RATES, prices_fn=fake_prices, now=lambda: current_time) is True
-    assert evaluate(l2, conn, settings, cache, RATES, prices_fn=fake_prices, now=lambda: current_time) is True
+    assert (
+        evaluate(
+            l1,
+            conn,
+            settings,
+            cache,
+            RATES,
+            prices_fn=fake_prices,
+            floor_fn=lambda *a, **kw: 1000,
+            now=lambda: current_time,
+        )
+        is True
+    )
+    assert (
+        evaluate(
+            l2,
+            conn,
+            settings,
+            cache,
+            RATES,
+            prices_fn=fake_prices,
+            floor_fn=lambda *a, **kw: 1000,
+            now=lambda: current_time,
+        )
+        is True
+    )
     assert len(calls) == 1
 
     assert (
-        evaluate(l_other_season, conn, settings, cache, RATES, prices_fn=fake_prices, now=lambda: current_time)
+        evaluate(
+            l_other_season,
+            conn,
+            settings,
+            cache,
+            RATES,
+            prices_fn=fake_prices,
+            floor_fn=lambda *a, **kw: 1000,
+            now=lambda: current_time,
+        )
         is True
     )
     assert len(calls) == 2
 
     current_time += 6 * 3600 + 1
     l3 = _listing(offer_id="SingleSaleOffer:4", season_year=2024, price_eur_cents=700)
-    assert evaluate(l3, conn, settings, cache, RATES, prices_fn=fake_prices, now=lambda: current_time) is True
+    assert (
+        evaluate(
+            l3,
+            conn,
+            settings,
+            cache,
+            RATES,
+            prices_fn=fake_prices,
+            floor_fn=lambda *a, **kw: 1000,
+            now=lambda: current_time,
+        )
+        is True
+    )
     assert len(calls) == 3
+
+
+def test_evaluate_uses_floor_when_lower():
+    conn = connect(":memory:")
+    floor_calls: list[tuple] = []
+
+    def fake_floor(player_slug, rarity, season_year, exclude_offer_id, eth_rates, api_key=None):
+        floor_calls.append((player_slug, rarity, season_year, exclude_offer_id, eth_rates, api_key))
+        return 320
+
+    listing = _listing(price_eur_cents=300)
+    assert (
+        evaluate(
+            listing,
+            conn,
+            Settings(),
+            {},
+            RATES,
+            prices_fn=lambda *a, **kw: [1000] * 5,
+            floor_fn=fake_floor,
+        )
+        is False
+    )
+    assert len(floor_calls) == 1
+    assert conn.execute("SELECT COUNT(*) FROM alerts").fetchone()[0] == 0
+
+
+def test_evaluate_alerts_with_real_margin():
+    conn = connect(":memory:")
+    listing = _listing(price_eur_cents=300)
+
+    assert (
+        evaluate(
+            listing,
+            conn,
+            Settings(),
+            {},
+            RATES,
+            prices_fn=lambda *a, **kw: [1000] * 5,
+            floor_fn=lambda *a, **kw: 900,
+        )
+        is True
+    )
+    row = conn.execute(
+        "SELECT fair_eur_cents, median_eur_cents, floor_eur_cents FROM alerts"
+    ).fetchone()
+    assert row == (900, 1000, 900)
+
+
+def test_evaluate_skips_floor_call_when_median_not_a_deal():
+    conn = connect(":memory:")
+    floor_calls: list[tuple] = []
+
+    def fake_floor(*args, **kwargs):
+        floor_calls.append(args)
+        return 900
+
+    listing = _listing(price_eur_cents=990)
+    assert (
+        evaluate(
+            listing,
+            conn,
+            Settings(),
+            {},
+            RATES,
+            prices_fn=lambda *a, **kw: [1000] * 5,
+            floor_fn=fake_floor,
+        )
+        is False
+    )
+    assert floor_calls == []
+
+
+def test_evaluate_no_floor_uses_median():
+    conn = connect(":memory:")
+    listing = _listing(price_eur_cents=300)
+
+    assert (
+        evaluate(
+            listing,
+            conn,
+            Settings(),
+            {},
+            RATES,
+            prices_fn=lambda *a, **kw: [1000] * 5,
+            floor_fn=lambda *a, **kw: None,
+        )
+        is True
+    )
+    row = conn.execute(
+        "SELECT fair_eur_cents, median_eur_cents, floor_eur_cents FROM alerts"
+    ).fetchone()
+    assert row == (1000, 1000, None)
 
 
 def test_load_settings():
     defaults = load_settings({})
-    assert defaults == Settings(db_path="sorare.db", api_key=None, discount=0.20)
+    assert defaults == Settings(db_path="sorare.db", api_key=None, min_margin_cents=100, min_margin_pct=0.15)
 
-    custom = load_settings({"DISCOUNT": "0.3", "SORARE_API_KEY": "k"})
-    assert custom.discount == 0.3
+    custom = load_settings({"MIN_MARGIN_EUR": "2.5", "MIN_MARGIN_PCT": "0.3", "SORARE_API_KEY": "k"})
+    assert custom.min_margin_cents == 250
+    assert custom.min_margin_pct == 0.3
     assert custom.api_key == "k"
     assert custom.db_path == "sorare.db"
 
@@ -133,11 +273,11 @@ def test_load_settings():
 def test_load_dotenv(tmp_path, monkeypatch):
     env_file = tmp_path / ".env"
     env_file.write_text(
-        "# commentaire\n\nSORARE_API_KEY=secret\nDISCOUNT=0.25\nEXISTING=new\n",
+        "# commentaire\n\nSORARE_API_KEY=secret\nMIN_MARGIN_EUR=1.50\nEXISTING=new\n",
         encoding="utf-8",
     )
     monkeypatch.delenv("SORARE_API_KEY", raising=False)
-    monkeypatch.delenv("DISCOUNT", raising=False)
+    monkeypatch.delenv("MIN_MARGIN_EUR", raising=False)
     monkeypatch.setenv("EXISTING", "keep")
 
     load_dotenv(str(env_file))
@@ -145,7 +285,7 @@ def test_load_dotenv(tmp_path, monkeypatch):
     import os
 
     assert os.environ["SORARE_API_KEY"] == "secret"
-    assert os.environ["DISCOUNT"] == "0.25"
+    assert os.environ["MIN_MARGIN_EUR"] == "1.50"
     assert os.environ["EXISTING"] == "keep"
 
 
@@ -153,7 +293,7 @@ def test_print_report_outputs_tables(capsys):
     conn = connect(":memory:")
     l1 = _listing(offer_id="SingleSaleOffer:1", price_eur_cents=800)
     save_listing(conn, l1, "2026-12-01T10:00:00+00:00")
-    save_alert(conn, l1, 1000, "2026-12-01T10:00:05+00:00")
+    save_alert(conn, l1, 1000, 1000, None, "2026-12-01T10:00:05+00:00")
     save_sale(conn, Sale("SingleSaleOffer:1", l1.card_slug, l1.player_slug, "limited", 2024, True, 800), "2026-12-01T10:12:00+00:00")
 
     print_report(conn)

@@ -11,7 +11,7 @@ from typing import Any
 from sorare_bot.parse import Listing, Sale
 from sorare_bot.pricing import margin
 
-_CARD_URL_PREFIX = "https://sorare.com/football/cards/"
+CARD_URL_PREFIX = "https://sorare.com/football/cards/"
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS listings (
@@ -41,17 +41,24 @@ CREATE TABLE IF NOT EXISTS alerts (
     offer_id TEXT PRIMARY KEY,
     price_eur_cents INTEGER NOT NULL,
     fair_eur_cents INTEGER NOT NULL,
+    median_eur_cents INTEGER,
+    floor_eur_cents INTEGER,
     sent_at TEXT NOT NULL
 );
 """
 
 
 def connect(path: str) -> sqlite3.Connection:
-    """Ouvre la base SQLite (avec WAL sur fichier) et crée les tables si absentes."""
+    """Ouvre la base SQLite (avec WAL sur fichier), migre le schéma si besoin et crée les tables."""
     conn = sqlite3.connect(path, check_same_thread=False)
     if path != ":memory:":
         conn.execute("PRAGMA journal_mode=WAL")
+    version = conn.execute("PRAGMA user_version").fetchone()[0]
+    if version < 1:
+        conn.execute("DROP TABLE IF EXISTS alerts")
     conn.executescript(_SCHEMA)
+    if version < 1:
+        conn.execute("PRAGMA user_version = 1")
     conn.commit()
     return conn
 
@@ -109,15 +116,30 @@ def save_sale(conn: sqlite3.Connection, sale: Sale, sold_at: str) -> bool:
     )
 
 
-def save_alert(conn: sqlite3.Connection, listing: Listing, fair_eur_cents: int, sent_at: str) -> bool:
+def save_alert(
+    conn: sqlite3.Connection,
+    listing: Listing,
+    resale_eur_cents: int,
+    median_eur_cents: int,
+    floor_eur_cents: int | None,
+    sent_at: str,
+) -> bool:
     """Enregistre une alerte si son `offer_id` est inédit."""
     return _insert_ignore(
         conn,
         """
-        INSERT OR IGNORE INTO alerts (offer_id, price_eur_cents, fair_eur_cents, sent_at)
-        VALUES (?, ?, ?, ?)
+        INSERT OR IGNORE INTO alerts (
+            offer_id, price_eur_cents, fair_eur_cents, median_eur_cents, floor_eur_cents, sent_at
+        ) VALUES (?, ?, ?, ?, ?, ?)
         """,
-        (listing.offer_id, listing.price_eur_cents, fair_eur_cents, sent_at),
+        (
+            listing.offer_id,
+            listing.price_eur_cents,
+            resale_eur_cents,
+            median_eur_cents,
+            floor_eur_cents,
+            sent_at,
+        ),
     )
 
 
@@ -223,8 +245,8 @@ def recent_alerts(conn: sqlite3.Connection, limit: int = 100) -> list[dict[str, 
     rows = conn.execute(
         """
         SELECT a.offer_id, a.sent_at, l.player_name, l.rarity, l.season_year,
-               l.in_season, a.price_eur_cents, a.fair_eur_cents, l.card_slug,
-               l.seen_at, s.sold_at
+               l.in_season, a.price_eur_cents, a.fair_eur_cents, a.median_eur_cents,
+               a.floor_eur_cents, l.card_slug, l.seen_at, s.sold_at
         FROM alerts a
         JOIN listings l ON l.offer_id = a.offer_id
         LEFT JOIN sales s ON s.offer_id = a.offer_id
@@ -244,6 +266,8 @@ def recent_alerts(conn: sqlite3.Connection, limit: int = 100) -> list[dict[str, 
         in_season,
         price_eur_cents,
         fair_eur_cents,
+        median_eur_cents,
+        floor_eur_cents,
         card_slug,
         seen_at,
         sold_at,
@@ -259,8 +283,10 @@ def recent_alerts(conn: sqlite3.Connection, limit: int = 100) -> list[dict[str, 
                 "in_season": bool(in_season),
                 "price_eur_cents": price_eur_cents,
                 "fair_eur_cents": fair_eur_cents,
+                "median_eur_cents": median_eur_cents,
+                "floor_eur_cents": floor_eur_cents,
                 "margin_eur_cents": margin(price_eur_cents, fair_eur_cents),
-                "card_url": f"{_CARD_URL_PREFIX}{card_slug}",
+                "card_url": f"{CARD_URL_PREFIX}{card_slug}",
                 "sold": is_sold,
                 "minutes_to_sell": _minutes_between(seen_at, sold_at) if is_sold else None,
             }

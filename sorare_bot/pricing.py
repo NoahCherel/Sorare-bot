@@ -17,9 +17,10 @@ def fair_value(prices_eur_cents: list[int], min_sales: int = MIN_SALES) -> int |
     return int(statistics.median_low(prices_eur_cents))
 
 
-def is_deal(price: int, fair: int, discount: float) -> bool:
-    """Indique si le prix demandé est inférieur ou égal au seuil de remise."""
-    return price <= fair * (1 - discount)
+def is_deal(price: int, resale: int, min_margin_cents: int, min_margin_pct: float) -> bool:
+    """Indique si la marge nette atteint à la fois le seuil en centimes et le pourcentage minimal du prix."""
+    net_margin = margin(price, resale)
+    return net_margin >= min_margin_cents and net_margin >= price * min_margin_pct
 
 
 def margin(price: int, fair: int) -> int:

@@ -83,8 +83,8 @@ def test_save_sale_dedupes():
 def test_save_alert_dedupes():
     conn = connect(":memory:")
     listing = _listing()
-    assert save_alert(conn, listing, 1000, "2026-12-01T10:00:05+00:00") is True
-    assert save_alert(conn, listing, 1000, "2026-12-01T10:01:05+00:00") is False
+    assert save_alert(conn, listing, 900, 1000, 900, "2026-12-01T10:00:05+00:00") is True
+    assert save_alert(conn, listing, 900, 1000, 900, "2026-12-01T10:01:05+00:00") is False
     assert conn.execute("SELECT COUNT(*) FROM alerts").fetchone()[0] == 1
 
 
@@ -169,11 +169,11 @@ def test_alerts_report_counts_sold():
         price_eur_cents=1200,
     )
     save_listing(conn, l1, "2026-12-01T10:00:00+00:00")
-    save_alert(conn, l1, 1000, "2026-12-01T10:00:05+00:00")
+    save_alert(conn, l1, 1000, 1000, None, "2026-12-01T10:00:05+00:00")
     save_sale(conn, _sale(offer_id="SingleSaleOffer:1", price_eur_cents=800), "2026-12-01T10:12:00+00:00")
 
     save_listing(conn, l2, "2026-12-01T11:00:00+00:00")
-    save_alert(conn, l2, 1600, "2026-12-01T11:00:05+00:00")
+    save_alert(conn, l2, 1600, 1700, 1600, "2026-12-01T11:00:05+00:00")
 
     report = alerts_report(conn)
     assert report == {
@@ -206,11 +206,11 @@ def test_recent_alerts():
         price_eur_cents=1200,
     )
     save_listing(conn, l1, "2026-12-01T10:00:00+00:00")
-    save_alert(conn, l1, 1000, "2026-12-01T10:00:05+00:00")
+    save_alert(conn, l1, 1000, 1000, None, "2026-12-01T10:00:05+00:00")
     save_sale(conn, _sale(offer_id="SingleSaleOffer:1", price_eur_cents=800), "2026-12-01T10:12:00+00:00")
 
     save_listing(conn, l2, "2026-12-01T11:00:00+00:00")
-    save_alert(conn, l2, 1600, "2026-12-01T11:00:05+00:00")
+    save_alert(conn, l2, 1600, 1700, 1600, "2026-12-01T11:00:05+00:00")
 
     rows = recent_alerts(conn)
     assert len(rows) == 2
@@ -223,6 +223,8 @@ def test_recent_alerts():
         "in_season": False,
         "price_eur_cents": 1200,
         "fair_eur_cents": 1600,
+        "median_eur_cents": 1700,
+        "floor_eur_cents": 1600,
         "margin_eur_cents": 320,
         "card_url": "https://sorare.com/football/cards/yamal-card-2",
         "sold": False,
@@ -237,6 +239,8 @@ def test_recent_alerts():
         "in_season": True,
         "price_eur_cents": 800,
         "fair_eur_cents": 1000,
+        "median_eur_cents": 1000,
+        "floor_eur_cents": None,
         "margin_eur_cents": 150,
         "card_url": "https://sorare.com/football/cards/mbappe-card-1",
         "sold": True,
@@ -246,3 +250,57 @@ def test_recent_alerts():
     limited = recent_alerts(conn, limit=1)
     assert len(limited) == 1
     assert limited[0]["offer_id"] == "SingleSaleOffer:2"
+
+
+def test_migration_drops_old_alerts_keeps_listings(tmp_path):
+    import sqlite3
+
+    db_file = tmp_path / "old.db"
+    old_conn = sqlite3.connect(str(db_file))
+    old_conn.executescript(
+        """
+        CREATE TABLE listings (
+            offer_id TEXT PRIMARY KEY,
+            card_slug TEXT NOT NULL,
+            player_slug TEXT NOT NULL,
+            player_name TEXT NOT NULL,
+            rarity TEXT NOT NULL,
+            season_year INTEGER NOT NULL,
+            in_season INTEGER NOT NULL,
+            price_eur_cents INTEGER NOT NULL,
+            seen_at TEXT NOT NULL
+        );
+        CREATE TABLE sales (
+            offer_id TEXT PRIMARY KEY,
+            card_slug TEXT NOT NULL,
+            player_slug TEXT NOT NULL,
+            rarity TEXT NOT NULL,
+            season_year INTEGER NOT NULL,
+            in_season INTEGER NOT NULL,
+            price_eur_cents INTEGER NOT NULL,
+            sold_at TEXT NOT NULL
+        );
+        CREATE TABLE alerts (
+            offer_id TEXT PRIMARY KEY,
+            price_eur_cents INTEGER NOT NULL,
+            fair_eur_cents INTEGER NOT NULL,
+            sent_at TEXT NOT NULL
+        );
+        INSERT INTO listings VALUES (
+            'SingleSaleOffer:keep', 'c1', 'p1', 'Player One', 'limited', 2026, 1, 500, '2026-12-01T09:00:00+00:00'
+        );
+        INSERT INTO alerts VALUES ('SingleSaleOffer:old', 500, 1000, '2026-12-01T09:00:01+00:00');
+        PRAGMA user_version = 0;
+        """
+    )
+    old_conn.close()
+
+    conn = connect(str(db_file))
+    try:
+        assert conn.execute("PRAGMA user_version").fetchone()[0] == 1
+        assert conn.execute("SELECT COUNT(*) FROM alerts").fetchone()[0] == 0
+        assert conn.execute("SELECT offer_id FROM listings").fetchall() == [("SingleSaleOffer:keep",)]
+        assert save_alert(conn, _listing(offer_id="SingleSaleOffer:keep"), 900, 1000, 900, "2026-12-01T10:00:00+00:00") is True
+        assert conn.execute("SELECT COUNT(*) FROM alerts").fetchone()[0] == 1
+    finally:
+        conn.close()
