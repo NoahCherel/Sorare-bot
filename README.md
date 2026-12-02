@@ -24,12 +24,12 @@ Une annonce n'est retenue que si la carte peut être revendue avec une marge net
 
 ```mermaid
 flowchart LR
-    WS["Websocket Sorare\nOnListing / OnOffer"] --> Parse["Parse + conversion EUR"]
-    Parse --> DB[("Base SQLite\nlistings et sales")]
-    Parse --> Queue["File d'évaluation\nplus récentes d'abord, > 2 min jetées"]
-    Queue --> GQL["API GraphQL Sorare\ntokenPrices, searchCards, taux ETH"]
-    GQL --> Alerts[("Alertes SQLite\nmarge nette >= seuils")]
-    Alerts --> Web["Page locale 127.0.0.1:8765\n+ notifications Windows"]
+    WS["Websocket Sorare<br/>OnListing / OnOffer"] --> Parse["Parse + conversion EUR"]
+    Parse --> DB[("Base SQLite<br/>listings et sales")]
+    Parse --> Queue["File d'évaluation<br/>plus récentes d'abord, > 2 min jetées"]
+    Queue --> GQL["API GraphQL Sorare<br/>tokenPrices, searchCards, taux ETH"]
+    GQL --> Alerts[("Alertes SQLite<br/>marge nette >= seuils")]
+    Alerts --> Web["Page locale 127.0.0.1:8765<br/>+ notifications Windows"]
 ```
 
 ## Installation (Windows / PowerShell)
