@@ -22,6 +22,7 @@ from sorare_bot.parse import EthRates, Listing
 CACHE_TTL_SECONDS = 6 * 3600
 RATES_REFRESH_SECONDS = 3600
 RATES_RETRY_SECONDS = 60
+FOLLOW_SECONDS = 6 * 3600
 MAX_LISTING_AGE_SECONDS = 120
 MAX_QUEUE = 1000
 SKIP_LOG_INTERVAL_SECONDS = 60.0
@@ -139,7 +140,8 @@ def evaluate(
         cache[key] = (current, prices)
 
     median = pricing.fair_value(prices)
-    if median is None:
+    # prices va de la vente la plus récente à la plus ancienne : sous la médiane, le prix est en train de baisser.
+    if median is None or prices[0] < median:
         return False
     if not pricing.is_deal(
         listing.price_eur_cents,
@@ -157,7 +159,9 @@ def evaluate(
         eth_rates,
         api_key=settings.api_key,
     )
-    resale = min(median, floor) if floor is not None else median
+    if floor is None:
+        return False
+    resale = min(median, floor)
     if not pricing.is_deal(
         listing.price_eur_cents,
         resale,
@@ -169,13 +173,12 @@ def evaluate(
     sent_at = datetime.now(UTC).isoformat()
     if store.save_alert(conn, listing, resale, median, floor, sent_at):
         net_margin = pricing.margin(listing.price_eur_cents, resale)
-        floor_str = f"{floor / 100:.2f} €" if floor is not None else "aucun"
         logger.info(
-            "Alerte : %s — %.2f € | revente estimée %.2f € (plancher %s, médiane %.2f €) | marge nette %.2f € | %s%s",
+            "Alerte : %s — %.2f € | revente estimée %.2f € (plancher %.2f €, médiane %.2f €) | marge nette %.2f € | %s%s",
             listing.player_name,
             listing.price_eur_cents / 100,
             resale / 100,
-            floor_str,
+            floor / 100,
             median / 100,
             net_margin / 100,
             store.CARD_URL_PREFIX,
@@ -183,6 +186,22 @@ def evaluate(
         )
         return True
     return False
+
+
+def follow_alerts(
+    conn: sqlite3.Connection,
+    settings: Settings,
+    eth_rates: EthRates | None,
+    resales_fn: Callable[..., list[tuple[str, int, str]]] = api.resales,
+) -> None:
+    """Relit dans l'historique Sorare les ventes qui ont suivi chaque alerte, même celles faites PC éteint."""
+    for player_slug, rarity, season_year, in_season, since in store.alerts_to_follow(conn, datetime.now(UTC).isoformat()):
+        try:
+            rows = resales_fn(player_slug, rarity, season_year, in_season, since, eth_rates, api_key=settings.api_key)
+        except api.ApiError as exc:
+            logger.warning("Suivi des ventes impossible pour %s (%s)", player_slug, exc)
+            continue
+        store.save_resales(conn, player_slug, rarity, season_year, rows)
 
 
 async def run(settings: Settings) -> None:
@@ -223,6 +242,16 @@ async def run(settings: Settings) -> None:
                 delay = RATES_RETRY_SECONDS
             await asyncio.sleep(delay)
 
+    async def follow_loop() -> None:
+        while state["eth_rates"] is None:
+            await asyncio.sleep(1)
+        while True:
+            try:
+                await asyncio.to_thread(follow_alerts, conn, settings, state["eth_rates"])
+            except Exception:
+                logger.exception("Erreur lors du suivi des alertes")
+            await asyncio.sleep(FOLLOW_SECONDS)
+
     async def eval_worker() -> None:
         cache: dict[tuple[str, str, int, bool], tuple[float, list[int]]] = {}
         last_logged_skipped = 0
@@ -257,6 +286,7 @@ async def run(settings: Settings) -> None:
 
     rates_task = asyncio.create_task(refresh_rates())
     worker_task = asyncio.create_task(eval_worker())
+    follow_task = asyncio.create_task(follow_loop())
 
     try:
         async for name, data in cable.stream(queries.SUBSCRIPTIONS, api_key=settings.api_key):
@@ -275,7 +305,8 @@ async def run(settings: Settings) -> None:
     finally:
         rates_task.cancel()
         worker_task.cancel()
-        await asyncio.gather(rates_task, worker_task, return_exceptions=True)
+        follow_task.cancel()
+        await asyncio.gather(rates_task, worker_task, follow_task, return_exceptions=True)
         server.shutdown()
         server.server_close()
         conn.close()
@@ -307,11 +338,9 @@ def print_report(conn: sqlite3.Connection) -> None:
             print(fmt.format(*r))
 
     summary = store.alerts_report(conn)
-    median_str = (
-        "-" if summary["median_minutes_to_sell"] is None else f"{summary['median_minutes_to_sell']:.1f} min"
-    )
-    margin_eur = summary["total_margin_eur_cents"] / 100
     print(
-        f"\nAlertes : {summary['alerts']} | Vendues : {summary['sold']} | "
-        f"Temps de vente médian : {median_str} | Marge théorique totale : {margin_eur:.2f} €"
+        f"\nAlertes : {summary['alerts']} | Suivies d'une vraie vente : {summary['compared']} | "
+        f"Gagnantes : {summary['winners']} | "
+        f"Résultat net aux prix réels : {summary['real_margin_eur_cents'] / 100:+.2f} € | "
+        f"Argent bloqué, sans vente depuis : {summary['unsold_cost_eur_cents'] / 100:.2f} €"
     )

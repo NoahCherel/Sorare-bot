@@ -3,9 +3,11 @@ from sorare_bot.store import (
     alerts_report,
     connect,
     daily_report,
+    alerts_to_follow,
     recent_alerts,
     save_alert,
     save_listing,
+    save_resales,
     save_sale,
 )
 
@@ -143,44 +145,46 @@ def test_daily_report_hours_covered_across_rarities_and_sales_only_row():
     ]
 
 
-def test_alerts_report_counts_sold():
+def test_alerts_report_uses_real_later_sales():
     conn = connect(":memory:")
     assert alerts_report(conn) == {
         "alerts": 0,
-        "sold": 0,
-        "median_minutes_to_sell": None,
-        "total_margin_eur_cents": 0,
+        "compared": 0,
+        "winners": 0,
+        "real_margin_eur_cents": 0,
+        "unsold_cost_eur_cents": 0,
     }
 
-    l1 = _listing(
-        offer_id="SingleSaleOffer:1",
-        card_slug="mbappe-card-1",
-        player_name="Kylian Mbappé",
-        price_eur_cents=800,
-    )
-    l2 = _listing(
-        offer_id="SingleSaleOffer:2",
-        card_slug="yamal-card-2",
-        player_slug="lamine-yamal",
-        player_name="Lamine Yamal",
-        rarity="rare",
-        season_year=2025,
-        in_season=False,
-        price_eur_cents=1200,
-    )
-    save_listing(conn, l1, "2026-12-01T10:00:00+00:00")
-    save_alert(conn, l1, 1000, 1000, None, "2026-12-01T10:00:05+00:00")
-    save_sale(conn, _sale(offer_id="SingleSaleOffer:1", price_eur_cents=800), "2026-12-01T10:12:00+00:00")
+    def alert(offer_id: str, player_slug: str, price: int) -> None:
+        listing = _listing(offer_id=offer_id, player_slug=player_slug, price_eur_cents=price)
+        save_listing(conn, listing, "2026-12-01T10:00:00+00:00")
+        save_alert(conn, listing, 2000, 2000, 2000, "2026-12-01T10:00:05+00:00")
 
-    save_listing(conn, l2, "2026-12-01T11:00:00+00:00")
-    save_alert(conn, l2, 1600, 1700, 1600, "2026-12-01T11:00:05+00:00")
+    def sale(offer_id, price, sold_at, player_slug="kylian-mbappe", rarity="limited", season_year=2024) -> None:
+        save_resales(conn, player_slug, rarity, season_year, [(offer_id, price, sold_at)])
 
-    report = alerts_report(conn)
-    assert report == {
-        "alerts": 2,
-        "sold": 1,
-        "median_minutes_to_sell": 12.0,
-        "total_margin_eur_cents": 150,
+    alert("win", "kylian-mbappe", 800)
+    sale("w1", 1000, "2026-12-02T10:00:00+00:00")
+    sale("w2", 1200, "2026-12-03T10:00:00+00:00")
+    # Ne comptent pas : l'annonce elle-même, avant l'alerte, après 7 jours, autre saison, autre rareté.
+    sale("win", 800, "2026-12-01T10:12:00+00:00")
+    sale("before", 9000, "2026-12-01T09:00:00+00:00")
+    sale("too-late", 9000, "2026-12-08T10:00:06+00:00")
+    sale("season", 9000, "2026-12-02T10:00:00+00:00", season_year=2023)
+    sale("rarity", 9000, "2026-12-02T10:00:00+00:00", rarity="rare")
+
+    alert("loss", "lamine-yamal", 1200)
+    sale("l1", 1000, "2026-12-02T10:00:00+00:00", player_slug="lamine-yamal")
+
+    alert("stuck", "jean-test", 300)
+
+    # win : 1000 x 0,95 - 800 = +150 ; loss : 1000 x 0,95 - 1200 = -250 ; stuck : 300 immobilisés
+    assert alerts_report(conn) == {
+        "alerts": 3,
+        "compared": 2,
+        "winners": 1,
+        "real_margin_eur_cents": -100,
+        "unsold_cost_eur_cents": 300,
     }
 
 
@@ -211,6 +215,7 @@ def test_recent_alerts():
 
     save_listing(conn, l2, "2026-12-01T11:00:00+00:00")
     save_alert(conn, l2, 1600, 1700, 1600, "2026-12-01T11:00:05+00:00")
+    save_resales(conn, "kylian-mbappe", "limited", 2024, [("SingleSaleOffer:3", 900, "2026-12-01T15:00:00+00:00")])
 
     rows = recent_alerts(conn)
     assert len(rows) == 2
@@ -229,6 +234,9 @@ def test_recent_alerts():
         "card_url": "https://sorare.com/football/cards/yamal-card-2",
         "sold": False,
         "minutes_to_sell": None,
+        "resales": 0,
+        "resale_eur_cents": None,
+        "real_margin_eur_cents": None,
     }
     assert rows[1] == {
         "offer_id": "SingleSaleOffer:1",
@@ -245,6 +253,9 @@ def test_recent_alerts():
         "card_url": "https://sorare.com/football/cards/mbappe-card-1",
         "sold": True,
         "minutes_to_sell": 12.0,
+        "resales": 1,
+        "resale_eur_cents": 900,
+        "real_margin_eur_cents": 55,
     }
 
     limited = recent_alerts(conn, limit=1)
@@ -304,3 +315,28 @@ def test_migration_drops_old_alerts_keeps_listings(tmp_path):
         assert conn.execute("SELECT COUNT(*) FROM alerts").fetchone()[0] == 1
     finally:
         conn.close()
+
+
+def test_save_resales_keeps_stream_volumes_untouched():
+    conn = connect(":memory:")
+    rows = [("SingleSaleOffer:9", 900, "2026-12-01T15:00:00+00:00")]
+    save_resales(conn, "p", "rare", 2024, rows)
+    save_resales(conn, "p", "rare", 2024, rows)
+    assert conn.execute("SELECT COUNT(*) FROM resales").fetchone()[0] == 1
+    assert daily_report(conn) == []
+
+
+def test_alerts_to_follow_groups_card_types_and_drops_old_ones():
+    conn = connect(":memory:")
+    for offer_id, player, sent_at in (
+        ("a", "p1", "2026-12-10T10:00:00+00:00"),
+        ("b", "p1", "2026-12-12T10:00:00+00:00"),
+        ("c", "p2", "2026-12-01T09:00:00+00:00"),
+    ):
+        listing = _listing(offer_id=offer_id, player_slug=player)
+        save_listing(conn, listing, sent_at)
+        save_alert(conn, listing, 1000, 1000, 1000, sent_at)
+    # p2 : alerte vieille de plus de 14 jours, son résultat à 7 jours est déjà connu.
+    assert alerts_to_follow(conn, "2026-12-15T10:00:00+00:00") == [
+        ("p1", "limited", 2024, True, "2026-12-10T10:00:00+00:00")
+    ]

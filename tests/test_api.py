@@ -1,12 +1,14 @@
 import io
 import json
+import threading
+import time
 import urllib.error
 import urllib.request
 from email.message import Message
 
 import pytest
 
-from sorare_bot import api
+from sorare_bot import api, queries
 from sorare_bot.api import ApiError, eth_rates, floor_price, graphql, recent_prices
 
 RATES = {"eurCents": 150000, "usdCents": 160000, "gbpCents": 130000, "lamport": 10_000_000_000}
@@ -252,3 +254,54 @@ def test_floor_price_skips_null_offer_and_none(monkeypatch):
         lambda query, variables, api_key=None: {"searchCards": {"hits": []}},
     )
     assert floor_price("p", "limited", 2026, "SingleSaleOffer:mine", RATES) is None
+
+
+def test_resales_returns_offer_price_and_date_newest_first(monkeypatch):
+    sent = {}
+
+    def entry(offer_id, day, price, typename="TokenOffer", kind="SINGLE_SALE_OFFER"):
+        return {
+            "date": f"2026-12-{day:02d}T10:00:00Z",
+            "amounts": {"eurCents": price, "referenceCurrency": "EUR"},
+            "deal": {"__typename": typename, "id": offer_id, "type": kind},
+        }
+
+    def fake_graphql(query, variables, api_key=None):
+        sent.update(variables)
+        return {"tokens": {"tokenPrices": [entry("old", 1, 100), entry("new", 3, 300), entry("auction", 2, 900, "TokenAuction", None)]}}
+
+    monkeypatch.setattr(api, "graphql", fake_graphql)
+    assert api.resales("p", "rare", 2024, False, "2026-12-01T00:00:00+00:00", None) == [
+        ("new", 300, "2026-12-03T10:00:00+00:00"),
+        ("old", 100, "2026-12-01T10:00:00+00:00"),
+    ]
+    assert sent["from"] == "2026-12-01T00:00:00+00:00"
+    assert "id" in queries.RECENT_PRICES.split("on TokenOffer {")[1].split("}")[0].split()
+
+
+def test_graphql_paces_calls_from_several_threads(monkeypatch):
+    calls = []
+
+    class Resp:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+        def read(self):
+            return b'{"data": {}}'
+
+    def fake_urlopen(req, timeout=None):
+        calls.append(time.monotonic())
+        return Resp()
+
+    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(api, "_last_call", time.monotonic())
+    threads = [threading.Thread(target=api.graphql, args=("q", {}, "k")) for _ in range(3)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    calls.sort()
+    assert all(b - a >= 0.25 for a, b in zip(calls, calls[1:])), calls

@@ -7,9 +7,9 @@ Bot d'observation en temps réel du marché **football** Sorare pour les rareté
 Une annonce n'est retenue que si la carte peut être revendue avec une marge nette suffisante après frais de marché :
 
 1. **Médiane des reventes entre joueurs uniquement** : le bot interroge l'historique `tokenPrices` sur les **30 derniers jours** pour le même joueur, la même rareté, la même saison et la même éligibilité (*in-season* ou *classic*). Seules les reventes entre joueurs (`TokenOffer` de type `SINGLE_SALE_OFFER`) sont conservées ; les ventes primaires de cartes neuves par Sorare (`TokenPrimaryOffer`, `TokenAuction`), souvent 3 à 6 fois plus chères, sont exclues. La valeur de référence est la médiane basse des 20 dernières reventes.
-2. **Liquidité minimale** : il faut au moins **3 reventes** sur les 30 derniers jours (`MIN_SALES = 3`). En dessous, le bot n'estime pas la carte et n'émet pas d'alerte.
-3. **Plancher en direct des autres annonces** : si le prix demandé passe le premier filtre face à la médiane, le bot interroge `searchCards` pour lire l'annonce `SingleSaleOffer` concurrente la moins chère déjà en ligne (en excluant l'annonce évaluée). On ne revend pas plus cher que la concurrence.
-4. **Revente estimée et marge nette** : la revente estimée vaut `min(médiane des reventes, plancher des autres annonces)` (ou la médiane seule s'il n'y a aucune autre annonce). Sorare prélevant **5 %** de frais de marché (`FEE_RATE = 0.05`), la marge nette vaut `round(revente_estimée × 0,95) - prix`.
+2. **Liquidité minimale** : il faut au moins **3 reventes** sur les 30 derniers jours (`MIN_SALES = 3`). En dessous, le bot n'estime pas la carte et n'émet pas d'alerte. Il l'écarte aussi si sa **dernière revente est sous la médiane** : le prix est en train de baisser.
+3. **Plancher en direct des autres annonces** : si le prix demandé passe le premier filtre face à la médiane, le bot interroge `searchCards` pour lire l'annonce `SingleSaleOffer` concurrente la moins chère déjà en ligne (en excluant l'annonce évaluée). On ne revend pas plus cher que la concurrence. **Sans aucune annonce concurrente, pas d'alerte** : rien ne confirme le prix.
+4. **Revente estimée et marge nette** : la revente estimée vaut `min(médiane des reventes, plancher des autres annonces)`. Sorare prélevant **5 %** de frais de marché (`FEE_RATE = 0.05`), la marge nette vaut `round(revente_estimée × 0,95) - prix`.
 5. **Double seuil d'alerte** : la marge nette doit être à la fois supérieure ou égale à `MIN_MARGIN_EUR` (**1,00 €** par défaut) **et** à `MIN_MARGIN_PCT` du prix d'achat (**15 %** par défaut).
 
 **Exemple chiffré :**
@@ -61,7 +61,7 @@ Copy-Item .env.example .env
   .venv\Scripts\python -m sorare_bot run
   ```
 
-  Le bot ouvre automatiquement `http://localhost:8765` (servi uniquement sur `127.0.0.1:8765`). Cliquez une fois sur **« Activer les notifications »** pour autoriser les notifications Windows. Laissez le PC allumé : en cas de coupure réseau ou de réveil, le client websocket se reconnecte automatiquement et la colonne **heures couvertes** du rapport signale les éventuels trous.
+  Le bot ouvre automatiquement `http://localhost:8765` (servi uniquement sur `127.0.0.1:8765`). Cliquez une fois sur **« Activer les notifications »** pour autoriser les notifications Windows. Désactivez la mise en veille de Windows : PC endormi, le bot n'enregistre rien et ne signale rien. En cas de coupure réseau ou de réveil, le client websocket se reconnecte automatiquement et la colonne **heures couvertes** du rapport signale les éventuels trous.
 
 - **Afficher le rapport dans le terminal :**
 
@@ -69,7 +69,7 @@ Copy-Item .env.example .env
   .venv\Scripts\python -m sorare_bot report
   ```
 
-  Affiche les volumes quotidiens par rareté (`Limited` / `Rare`), le temps de vente médian, le nombre d'heures couvertes par jour et le bilan simulé des alertes.
+  Affiche les volumes quotidiens par rareté (`Limited` / `Rare`), le temps de vente médian, le nombre d'heures couvertes par jour et le bilan des alertes (voir plus bas).
 
 - **Capturer des trames brutes (développement) :**
 
@@ -82,8 +82,19 @@ Copy-Item .env.example .env
 ## Ce que montre la page locale
 
 - **En-tête** : état de la connexion websocket (`connecté` / `déconnecté`), volumes d'annonces et de ventes du jour, bouton d'activation des notifications Windows et compteur discret des annonces non évaluées lorsque l'attente dépasse 2 minutes.
-- **Alertes en direct** (rafraîchies toutes les 5 s) : nom du joueur, rareté, saison (*in-season* le cas échéant), prix demandé, revente estimée, prix plancher concurrent (*« Moins chère ailleurs »*), médiane des reventes, marge nette après frais, lien direct vers la carte sur Sorare et badge *« vendue en X min »* dès qu'elle est achetée. Un clic sur une notification Windows ouvre directement la carte.
-- **Rapport** (rafraîchi toutes les 30 s) : tableau quotidien par rareté (annonces, ventes, temps de vente médian, heures couvertes) et résumé global des alertes (nombre d'alertes, cartes vendues, temps de vente médian et marge théorique totale).
+- **Alertes en direct** (rafraîchies toutes les 5 s) : nom du joueur, rareté, saison (*in-season* le cas échéant), prix demandé, revente estimée, prix plancher concurrent (*« Moins chère ailleurs »*), médiane des reventes, marge nette estimée, ventes réelles survenues depuis l'alerte, lien direct vers la carte sur Sorare et badge *« achetée par un autre en X min »*. Un clic sur une notification Windows ouvre directement la carte.
+- **Rapport** (rafraîchi toutes les 30 s) : tableau quotidien par rareté (annonces, ventes, temps de vente médian, heures couvertes) et bilan des alertes.
+
+### Lire le bilan des alertes
+
+Le bilan répond à une question : *si j'avais acheté chaque carte signalée, qu'est-ce que le marché m'en aurait donné ensuite ?* Pour chaque alerte, le bot relit dans l'historique Sorare (au lancement, puis toutes les 6 h) les reventes entre joueurs du même joueur, de la même rareté et de la même saison dans les **7 jours** qui suivent. Les ventes faites pendant que le PC était éteint sont donc comptées.
+
+- **suivies d'une vraie vente** : alertes pour lesquelles au moins une carte comparable s'est vendue ensuite ;
+- **gagnantes** : celles où la médiane de ces ventes, moins 5 % de frais, dépasse le prix d'achat ;
+- **résultat net aux prix réels** : total des gains et des pertes sur les alertes suivies ;
+- **argent bloqué, sans vente depuis** : prix d'achat cumulé des alertes sans aucune vente comparable.
+
+Le bilan reste une simulation : il suppose que ta carte se vend au prix des suivantes.
 
 ## Limites connues
 
@@ -106,7 +117,7 @@ sorare_bot/cable.py       Client ActionCable websocket avec reconnexion et watch
 sorare_bot/parse.py       Parsing des annonces/ventes et conversion en centimes d'euro
 sorare_bot/pricing.py     Médiane des reventes, frais de 5 % et règle de marge nette
 sorare_bot/api.py         Appels HTTP GraphQL (espacement, 429, prix, plancher, taux ETH)
-sorare_bot/store.py       Base SQLite (WAL, migration, déduplication et rapports)
+sorare_bot/store.py       Base SQLite (WAL, migration, déduplication, rapports et bilan des alertes)
 sorare_bot/web.py         Serveur HTTP local 127.0.0.1:8765 (page HTML + API JSON)
 sorare_bot/page.html      Interface web autonome et notifications navigateur
 sorare_bot/bot.py         Configuration, file FreshQueue, cache 6 h, évaluation et boucle run

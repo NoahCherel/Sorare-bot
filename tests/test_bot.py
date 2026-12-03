@@ -1,4 +1,5 @@
 import asyncio
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -6,13 +7,14 @@ from sorare_bot.bot import (
     FreshQueue,
     Settings,
     evaluate,
+    follow_alerts,
     load_dotenv,
     load_settings,
     print_report,
 )
 from sorare_bot.parse import Listing
-from sorare_bot.store import connect, save_alert, save_listing, save_sale
-from sorare_bot.parse import Sale
+from sorare_bot.api import ApiError
+from sorare_bot.store import alerts_report, connect, save_alert, save_listing, save_resales
 
 RATES = {"eurCents": 150000, "usdCents": 160000, "gbpCents": 130000, "lamport": 10_000_000_000}
 
@@ -237,7 +239,7 @@ def test_evaluate_skips_floor_call_when_median_not_a_deal():
     assert floor_calls == []
 
 
-def test_evaluate_no_floor_uses_median():
+def test_evaluate_no_alert_without_competitor():
     conn = connect(":memory:")
     listing = _listing(price_eur_cents=300)
 
@@ -251,12 +253,29 @@ def test_evaluate_no_floor_uses_median():
             prices_fn=lambda *a, **kw: [1000] * 5,
             floor_fn=lambda *a, **kw: None,
         )
-        is True
+        is False
     )
-    row = conn.execute(
-        "SELECT fair_eur_cents, median_eur_cents, floor_eur_cents FROM alerts"
-    ).fetchone()
-    assert row == (1000, 1000, None)
+    assert conn.execute("SELECT COUNT(*) FROM alerts").fetchone()[0] == 0
+
+
+def test_evaluate_no_alert_when_last_sale_below_median():
+    conn = connect(":memory:")
+    listing = _listing(price_eur_cents=3000)
+
+    # Cas réel (Hervé Koffi) : dernière vente 48,11 €, médiane 84,14 €.
+    assert (
+        evaluate(
+            listing,
+            conn,
+            Settings(),
+            {},
+            RATES,
+            prices_fn=lambda *a, **kw: [4811, 8454, 8414],
+            floor_fn=lambda *a, **kw: 9000,
+        )
+        is False
+    )
+    assert conn.execute("SELECT COUNT(*) FROM alerts").fetchone()[0] == 0
 
 
 def test_load_settings():
@@ -293,15 +312,15 @@ def test_print_report_outputs_tables(capsys):
     conn = connect(":memory:")
     l1 = _listing(offer_id="SingleSaleOffer:1", price_eur_cents=800)
     save_listing(conn, l1, "2026-12-01T10:00:00+00:00")
-    save_alert(conn, l1, 1000, 1000, None, "2026-12-01T10:00:05+00:00")
-    save_sale(conn, Sale("SingleSaleOffer:1", l1.card_slug, l1.player_slug, "limited", 2024, True, 800), "2026-12-01T10:12:00+00:00")
+    save_alert(conn, l1, 1000, 1000, 1000, "2026-12-01T10:00:05+00:00")
+    save_resales(conn, l1.player_slug, "limited", 2024, [("SingleSaleOffer:2", 1000, "2026-12-02T10:00:00+00:00")])
 
     print_report(conn)
     out = capsys.readouterr().out
     assert "heures couvertes" in out.lower()
     assert "2026-12-01" in out
     assert "limited" in out
-    assert "1.50" in out or "1,50" in out
+    assert "+1.50 €" in out
 
 
 def test_fresh_queue_newest_first():
@@ -371,3 +390,22 @@ def test_fresh_queue_get_waits_for_put():
         assert await asyncio.wait_for(getter, 1.0) is a
 
     asyncio.run(scenario())
+
+
+def test_follow_alerts_stores_real_sales_and_survives_api_errors():
+    conn = connect(":memory:")
+    now = datetime.now(UTC)
+    for offer_id, player in (("broken", "p-broken"), ("ok", "p-ok")):
+        listing = _listing(offer_id=offer_id, player_slug=player, price_eur_cents=800)
+        save_listing(conn, listing, now.isoformat())
+        save_alert(conn, listing, 1000, 1000, 1000, now.isoformat())
+
+    def fake_resales(player_slug, rarity, season_year, in_season, since, eth_rates, api_key=None):
+        if player_slug == "p-broken":
+            raise ApiError("boom")
+        assert (rarity, season_year, in_season, since) == ("limited", 2024, True, now.isoformat())
+        return [("SingleSaleOffer:later", 1000, (now + timedelta(hours=1)).isoformat())]
+
+    follow_alerts(conn, Settings(), RATES, resales_fn=fake_resales)
+    report = alerts_report(conn)
+    assert (report["compared"], report["real_margin_eur_cents"], report["unsold_cost_eur_cents"]) == (1, 150, 800)

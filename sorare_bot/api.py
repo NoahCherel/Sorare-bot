@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -17,6 +18,7 @@ _MAX_RETRIES = 3
 _DEFAULT_RETRY_AFTER = 5
 
 _last_call: float = 0.0  # time.monotonic() du dernier appel HTTP
+_pace_lock = threading.Lock()  # évaluation, taux et suivi des alertes appellent l'API depuis des threads différents
 
 
 class ApiError(Exception):
@@ -42,10 +44,11 @@ def graphql(
     global _last_call
 
     min_interval = 0.3 if api_key else 3.0
-    wait = min_interval - (time.monotonic() - _last_call)
-    if wait > 0:
-        time.sleep(wait)
-    _last_call = time.monotonic()
+    with _pace_lock:
+        wait = min_interval - (time.monotonic() - _last_call)
+        if wait > 0:
+            time.sleep(wait)
+        _last_call = time.monotonic()
 
     payload = json.dumps({"query": query, "variables": variables}).encode("utf-8")
     headers = {
@@ -110,8 +113,22 @@ def recent_prices(
     eth_rates: EthRates | None,
     api_key: str | None = None,
 ) -> list[int]:
-    """Récupère jusqu'à MAX_SALES ventes récentes converties en centimes d'euro."""
+    """Récupère jusqu'à MAX_SALES ventes récentes converties en centimes d'euro, la plus récente d'abord."""
     since = (datetime.now(UTC) - timedelta(days=pricing.LOOKBACK_DAYS)).isoformat()
+    sales = resales(player_slug, rarity, season_year, in_season, since, eth_rates, api_key=api_key)
+    return [price for _, price, _ in sales[: pricing.MAX_SALES]]
+
+
+def resales(
+    player_slug: str,
+    rarity: str,
+    season_year: int,
+    in_season: bool,
+    since: str,
+    eth_rates: EthRates | None,
+    api_key: str | None = None,
+) -> list[tuple[str, int, str]]:
+    """Reventes entre joueurs depuis `since` : (offer_id, centimes d'euro, date ISO), la plus récente d'abord."""
     variables = {
         "playerSlug": player_slug,
         "rarity": rarity,
@@ -126,7 +143,7 @@ def recent_prices(
     if not isinstance(raw_prices, list):
         return []
 
-    dated_prices: list[tuple[datetime, int]] = []
+    dated: list[tuple[datetime, int, str]] = []
     for entry in raw_prices:
         if not isinstance(entry, dict):
             continue
@@ -147,11 +164,11 @@ def recent_prices(
         price = parse.to_eur_cents(entry.get("amounts"), eth_rates)
         if price is None:
             continue
-        dated_prices.append((dt, price))
+        dated.append((dt, price, deal.get("id")))
 
     # shortcut: taux du jour pour des ventes jusqu'à 30 jours plus tôt, à revoir si l'ETH bouge fortement.
-    dated_prices.sort(key=lambda item: item[0], reverse=True)
-    return [price for _, price in dated_prices[: pricing.MAX_SALES]]
+    dated.sort(key=lambda item: item[0], reverse=True)
+    return [(offer_id, price, dt.isoformat()) for dt, price, offer_id in dated]
 
 
 def floor_price(

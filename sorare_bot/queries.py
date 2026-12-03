@@ -20,7 +20,7 @@ ON_OFFER = """subscription OnOffer {
 }"""
 
 RECENT_PRICES = """query RecentPrices($playerSlug: String!, $rarity: Rarity!, $season: Int, $eligibility: SeasonEligibility, $from: ISO8601DateTime) {
-  tokens { tokenPrices(playerSlug: $playerSlug, rarity: $rarity, season: $season, seasonEligibility: $eligibility, from: $from) { date amounts { eurCents usdCents gbpCents wei lamport referenceCurrency } deal { __typename ... on TokenOffer { type } } } }
+  tokens { tokenPrices(playerSlug: $playerSlug, rarity: $rarity, season: $season, seasonEligibility: $eligibility, from: $from) { date amounts { eurCents usdCents gbpCents wei lamport referenceCurrency } deal { __typename ... on TokenOffer { id type } } } }
 }"""
 
 FLOOR_LISTINGS = """query FloorListings($playerSlug: String!, $rarity: String!, $season: String!) {

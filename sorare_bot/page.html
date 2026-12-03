@@ -270,7 +270,7 @@
     function formatTime(iso) {
       const d = new Date(iso);
       if (Number.isNaN(d.getTime())) return "";
-      return d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+      return d.toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
     }
 
     function alertTitle(a) {
@@ -366,7 +366,13 @@
         const signPct = pct >= 0 ? `+${pct}` : `${pct}`;
         const marginLine = document.createElement("div");
         marginLine.className = "card-line";
-        marginLine.textContent = `Marge nette après frais : ${formatEur(a.margin_eur_cents)} (${signPct} % du prix)`;
+        marginLine.textContent = `Marge nette estimée après frais : ${formatEur(a.margin_eur_cents)} (${signPct} % du prix)`;
+
+        const realLine = document.createElement("div");
+        realLine.className = "card-line";
+        realLine.textContent = a.resales
+          ? `Ventes réelles depuis (7 jours max) : ${a.resales}, médiane ${formatEur(a.resale_eur_cents)} · Résultat net : ${formatEur(a.real_margin_eur_cents)}`
+          : "Aucune vente comparable depuis l'alerte";
 
         const foot = document.createElement("div");
         foot.className = "card-foot";
@@ -384,11 +390,11 @@
           const badge = document.createElement("span");
           badge.className = "badge-sold";
           const mins = a.minutes_to_sell == null ? 0 : Math.round(a.minutes_to_sell);
-          badge.textContent = `vendue en ${mins} min`;
+          badge.textContent = `achetée par un autre en ${mins} min`;
           foot.appendChild(badge);
         }
 
-        card.append(head, priceLine, detailLine, marginLine, foot);
+        card.append(head, priceLine, detailLine, marginLine, realLine, foot);
         container.appendChild(card);
       }
     }
@@ -461,12 +467,10 @@
       const rep = status.alerts || {};
       const items = [
         ["alertes", String(rep.alerts ?? 0)],
-        ["vendues", String(rep.sold ?? 0)],
-        [
-          "temps de vente médian",
-          rep.median_minutes_to_sell == null ? "—" : `${Math.round(rep.median_minutes_to_sell)} min`,
-        ],
-        ["marge théorique totale", formatEur(rep.total_margin_eur_cents ?? 0)],
+        ["suivies d'une vraie vente", String(rep.compared ?? 0)],
+        ["gagnantes", String(rep.winners ?? 0)],
+        ["résultat net aux prix réels", formatEur(rep.real_margin_eur_cents)],
+        ["argent bloqué, sans vente depuis", formatEur(rep.unsold_cost_eur_cents)],
       ];
       for (const [label, val] of items) {
         const box = document.createElement("div");

@@ -5,13 +5,14 @@ from __future__ import annotations
 import sqlite3
 import statistics
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from sorare_bot.parse import Listing, Sale
-from sorare_bot.pricing import margin
+from sorare_bot.pricing import fair_value, margin
 
 CARD_URL_PREFIX = "https://sorare.com/football/cards/"
+RESALE_DAYS = 7
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS listings (
@@ -36,6 +37,17 @@ CREATE TABLE IF NOT EXISTS sales (
     price_eur_cents INTEGER NOT NULL,
     sold_at TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS resales (
+    offer_id TEXT PRIMARY KEY,
+    player_slug TEXT NOT NULL,
+    rarity TEXT NOT NULL,
+    season_year INTEGER NOT NULL,
+    price_eur_cents INTEGER NOT NULL,
+    sold_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS resales_by_card_type ON resales (player_slug, rarity, season_year, sold_at);
 
 CREATE TABLE IF NOT EXISTS alerts (
     offer_id TEXT PRIMARY KEY,
@@ -211,32 +223,62 @@ def daily_report(conn: sqlite3.Connection) -> list[dict[str, Any]]:
     return rows
 
 
+def alerts_to_follow(conn: sqlite3.Connection, now: str) -> list[tuple[str, str, int, bool, str]]:
+    """Types de carte dont une alerte a moins de 2 x RESALE_DAYS jours, avec la date de la première."""
+    since = (datetime.fromisoformat(now) - timedelta(days=2 * RESALE_DAYS)).isoformat()
+    return [
+        (player_slug, rarity, season_year, bool(in_season), first)
+        for player_slug, rarity, season_year, in_season, first in conn.execute(
+            """
+            SELECT l.player_slug, l.rarity, l.season_year, l.in_season, MIN(a.sent_at)
+            FROM alerts a JOIN listings l ON l.offer_id = a.offer_id
+            WHERE a.sent_at > ?
+            GROUP BY l.player_slug, l.rarity, l.season_year, l.in_season
+            """,
+            (since,),
+        ).fetchall()
+    ]
+
+
+def save_resales(
+    conn: sqlite3.Connection, player_slug: str, rarity: str, season_year: int, rows: list[tuple[str, int, str]]
+) -> None:
+    """Enregistre des ventes lues dans l'historique Sorare, à part de `sales` qui mesure ce que le bot a vu en direct."""
+    conn.executemany(
+        "INSERT OR IGNORE INTO resales VALUES (?, ?, ?, ?, ?, ?)",
+        [(offer_id, player_slug, rarity, season_year, price, sold_at) for offer_id, price, sold_at in rows],
+    )
+    conn.commit()
+
+
+def _resale_prices(
+    conn: sqlite3.Connection, offer_id: str, player_slug: str, rarity: str, season_year: int, sent_at: str
+) -> list[int]:
+    """Prix des vraies ventes du même joueur, rareté et saison dans les RESALE_DAYS jours après l'alerte."""
+    until = (datetime.fromisoformat(sent_at) + timedelta(days=RESALE_DAYS)).isoformat()
+    return [
+        price
+        for (price,) in conn.execute(
+            """
+            SELECT price_eur_cents FROM resales
+            WHERE player_slug = ? AND rarity = ? AND season_year = ?
+              AND sold_at > ? AND sold_at <= ? AND offer_id <> ?
+            """,
+            (player_slug, rarity, season_year, sent_at, until, offer_id),
+        )
+    ]
+
+
 def alerts_report(conn: sqlite3.Connection) -> dict[str, Any]:
-    """Résume les alertes émises, vendues, leur temps de vente médian et leur marge totale."""
-    rows = conn.execute(
-        """
-        SELECT a.price_eur_cents, a.fair_eur_cents, a.sent_at, l.seen_at, s.sold_at
-        FROM alerts a
-        LEFT JOIN listings l ON l.offer_id = a.offer_id
-        LEFT JOIN sales s ON s.offer_id = a.offer_id
-        """
-    ).fetchall()
-
-    sold = 0
-    minutes: list[float] = []
-    total_margin = 0
-    for price_eur_cents, fair_eur_cents, sent_at, seen_at, sold_at in rows:
-        if sold_at is not None:
-            sold += 1
-            start_ts = seen_at if seen_at is not None else sent_at
-            minutes.append(_minutes_between(start_ts, sold_at))
-            total_margin += margin(price_eur_cents, fair_eur_cents)
-
+    """Compare les alertes aux vraies ventes qui ont suivi : gagnantes, résultat net, argent resté bloqué."""
+    rows = recent_alerts(conn, limit=-1)  # -1 : sans limite pour SQLite
+    margins = [row["real_margin_eur_cents"] for row in rows if row["resales"]]
     return {
         "alerts": len(rows),
-        "sold": sold,
-        "median_minutes_to_sell": _median_or_none(minutes),
-        "total_margin_eur_cents": total_margin,
+        "compared": len(margins),
+        "winners": sum(m > 0 for m in margins),
+        "real_margin_eur_cents": sum(margins),
+        "unsold_cost_eur_cents": sum(row["price_eur_cents"] for row in rows if not row["resales"]),
     }
 
 
@@ -246,7 +288,7 @@ def recent_alerts(conn: sqlite3.Connection, limit: int = 100) -> list[dict[str, 
         """
         SELECT a.offer_id, a.sent_at, l.player_name, l.rarity, l.season_year,
                l.in_season, a.price_eur_cents, a.fair_eur_cents, a.median_eur_cents,
-               a.floor_eur_cents, l.card_slug, l.seen_at, s.sold_at
+               a.floor_eur_cents, l.card_slug, l.player_slug, l.seen_at, s.sold_at
         FROM alerts a
         JOIN listings l ON l.offer_id = a.offer_id
         LEFT JOIN sales s ON s.offer_id = a.offer_id
@@ -269,10 +311,13 @@ def recent_alerts(conn: sqlite3.Connection, limit: int = 100) -> list[dict[str, 
         median_eur_cents,
         floor_eur_cents,
         card_slug,
+        player_slug,
         seen_at,
         sold_at,
     ) in rows:
         is_sold = sold_at is not None
+        resales = _resale_prices(conn, offer_id, player_slug, rarity, season_year, sent_at)
+        resale = fair_value(resales, min_sales=1)
         result.append(
             {
                 "offer_id": offer_id,
@@ -289,6 +334,9 @@ def recent_alerts(conn: sqlite3.Connection, limit: int = 100) -> list[dict[str, 
                 "card_url": f"{CARD_URL_PREFIX}{card_slug}",
                 "sold": is_sold,
                 "minutes_to_sell": _minutes_between(seen_at, sold_at) if is_sold else None,
+                "resales": len(resales),
+                "resale_eur_cents": resale,
+                "real_margin_eur_cents": None if resale is None else margin(price_eur_cents, resale),
             }
         )
     return result
